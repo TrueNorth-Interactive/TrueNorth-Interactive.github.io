@@ -170,9 +170,18 @@ product.
    Status pill: "In testing". Text: "In testing. Launching on Google Play.
    Follow along for the release date." Visual: 2 REAL app screenshots in
    phone frames (screenshots/mm-home.webp — home, next alarm 7:00 AM;
-   screenshots/mm-mission-crop.webp — a Tic-Tac-Toe mission ringing).
-   mm-mission-crop is the Tester capture with the bottom cropped and padded
-   to phone aspect so the "Stop test alarm" label never shows. The app icon
+   screenshots/mm-mission-win.mp4 — the Tic-Tac-Toe mission playing out
+   as an 11-second looping video, poster screenshots/mm-mission-win-poster.webp).
+   The video is built from the full Tester capture
+   (screenshots/mm-mission.webp), so the WHOLE mission screen shows —
+   "Stop test alarm" and the Seated / Timeout / Swap pills included. The
+   old cropped still (mm-mission-crop.webp) is deleted; it cut the bottom
+   off. In the video you place blue X marks, the app answers in pink O,
+   X takes the top row, the gold win line draws across, and the score
+   ticks to "You 1 — App 0" with the app's real win line "Three in a row
+   — you take this game." Board circles are recoloured to the app's
+   current dark cells (#0F172A, v170 polish — the teal in the old capture
+   was the pre-fix look). The app icon
    (screenshots/morningmission-icon.webp) stays as the small section logo
    only.
 9. **#apps — Point Fingers** (id pointfingers): kicker "PLAY NOW ON THE
@@ -315,7 +324,7 @@ right edge. Causes, all fixed and all must stay fixed:
 ## 10. Performance
 - Single HTML file + fonts + screenshots. transform/opacity animations only.
   No frameworks.
-- Media budget (Nov 24, updated Nov 25): the eight new visual files total ~630 KB
+- Media budget (Nov 24, updated Nov 25, updated Nov 29): the eight new visual files total ~630 KB
   (sv-binder 63 KB, sv-home 85 KB, sv-tabbar 3 KB, hr-modes 39 KB, hr-saga 88 KB,
   mm-home 69 KB, mm-mission-crop 63 KB, pf-game 64 KB, pf-create 116 KB)
   plus hr-level2-battle.mp4 229 KB (Nov 25, 4.4s loop, poster
@@ -323,7 +332,10 @@ right edge. Causes, all fixed and all must stay fixed:
   hr-level1-battle.mp4 212 KB (Nov 25, 7.0s loop, poster
   hr-level1-battle.webp 30 KB — replaces the 37 KB Nov 24 still; the
   Nov 24 stills replaced hr-saga.webp on the page — hr-saga removed from
-  the repo; hr-modes stays in the repo) plus two looping clips: otd-loop.mp4 at 1.23 MB and otd-nuremberg.mp4
+  the repo; hr-modes stays in the repo) plus mm-mission-win.mp4 277 KB
+  (Nov 29, 11.0s loop, poster mm-mission-win-poster.webp 100 KB —
+  replaces mm-mission-crop.webp on the page; the crop is removed from the
+  repo, the full source capture mm-mission.webp stays in the repo) plus two looping clips: otd-loop.mp4 at 1.23 MB and otd-nuremberg.mp4
   at 0.86 MB (replaced the 67 KB otd-stalingrad.webp still Nov 24 —
   it was a picture captioned as footage). Nov 25 ScanVault refresh (Dan's
   order): sv-binder-flip.mp4 345 KB (4s loop, poster sv-binder.webp 63 KB,
