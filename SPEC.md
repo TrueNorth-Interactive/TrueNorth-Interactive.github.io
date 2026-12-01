@@ -152,10 +152,12 @@ product.
    real OUTBREAK gameplay frame in the workspace is defaced by QA
    annotation boxes or a giant DIAGNOSTICS panel. A clean shot needs a
    fresh capture from Dan's phone with diagnostics off.
-   KNOWN GAP (Nov 24): the poster art itself has "COMING SOON TO ROBLOX"
-   baked into the image, which contradicts the "Live now on Roblox" copy
-   and caption. Do not edit the art; the poster needs replacing when new
-   art exists.
+   KNOWN GAP CLOSED (Dec 1, 2026, Dan: "remove the coming soon to roblox"):
+   the "COMING SOON TO ROBLOX" text was edited out of the poster art
+   (middle band inpainted with matching smoky burning-city background);
+   the poster now shows only OUTBREAK / CROSS THE CITY. SURVIVE. The
+   poster is still key art, not a real gameplay screenshot — a clean
+   gameplay capture from Dan's phone with diagnostics off is still owed.
 8. **#apps — MorningMission** (id morningmission): kicker "IN TESTING"; H2
    "Morning<wbr>Mission" (the <wbr> break is load-bearing — see §9).
    Copy: "An alarm that only turns off when you finish a mission. No snooze
