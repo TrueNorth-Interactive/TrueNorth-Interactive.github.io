@@ -1,0 +1,30 @@
+# True North Interactive
+
+> Independent app studio in Ajax, Ontario, Canada, building six apps: ScanVault, Hollowreign, MorningMission, OUTBREAK, Point Fingers, and On This Day.
+
+True North Interactive is an independent app studio based in Ajax, Ontario. It builds apps around collecting: cards, guardians, missions, survival, bragging rights, and stories. The studio creed: try it free first, one-time pricing instead of subscriptions, no dark patterns.
+
+## Products
+
+- [ScanVault](https://truenorth-interactive.ca/#scanvault): Scan a trading card and see what it is worth, then shelve it in a digital binder. One binder per trading card game series, with graded values and full price history. Covers six trading card games: Pokemon, Magic: The Gathering, Yu-Gi-Oh!, One Piece Card Game, Disney Lorcana, and Digimon Card Game. 7 days free with everything unlocked, then a $24.99 one-time purchase. Now in beta; coming soon to Google Play. [ScanVault on Google Play](https://play.google.com/store/apps/details?id=com.truenorthinteractive.scanvault) (closed beta).
+- [Hollowreign](https://truenorth-interactive.ca/#hollowreign): A dark-fantasy tower-defense saga. Collect guardian cards as towers, name your Warden, hold the breach; every victory earns a card. In development.
+- [MorningMission](https://truenorth-interactive.ca/#morningmission): An alarm that only turns off when you finish a mission. Move, brain, camera, voice, and tap missions, each under 60 seconds; 40 missions in total. In testing. Wake up to Spotify: [MorningMission Mornings playlist](https://open.spotify.com/playlist/45L098TnGzIuAn0O8SBVBh).
+- [OUTBREAK](https://truenorth-interactive.ca/#outbreak): Zombie survival extraction on Roblox. Cross a city full of zombies, scavenge weapons, and reach the helicopter to extract. Die and you respawn as infected, hunting your friends. Live now on Roblox: [Play OUTBREAK](https://www.roblox.com/games/119609872282173/OUTBREAK).
+- [Point Fingers](https://truenorth-interactive.ca/#pointfingers): The who's-most-likely-to party game. A question drops, everyone points at who fits best. Pass the phone, no install needed. Eight editions: Kids, Family, Sports, Teens, Friends, Work, Adults, Spicy. Play now on the web: [Play Point Fingers](https://point-fingers.pages.dev). Kids is free to host; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the other seven editions.
+- [On This Day](https://truenorth-interactive.ca/#onthisday): A new history story every day, told in under 60 seconds, with verified facts and real public-domain footage where it exists. Watch on YouTube: [On This Day](https://www.youtube.com/@thisdaydaily). Also on TikTok and Instagram.
+
+## Studio
+
+- [About the studio](https://truenorth-interactive.ca/#studio)
+- [Privacy Policy](https://truenorth-interactive.ca/privacy.html)
+- [Terms of Service](https://truenorth-interactive.ca/terms.html)
+
+## Follow
+
+- [YouTube](https://www.youtube.com/@truenorthinteractive)
+- [Instagram](https://www.instagram.com/truenorth.interactive/)
+- [TikTok](https://www.tiktok.com/@truenorthinteractive)
+
+## Contact
+
+- Email: truenorth.interactive1@gmail.com

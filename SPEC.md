@@ -365,4 +365,9 @@ right edge. Causes, all fixed and all must stay fixed:
 - OG + Twitter card tags (title "True North Interactive — Apps Worth
   Collecting", OG image screenshots/hollowreign-keyart.webp). JSON-LD
   Organization (name, url, sameAs).
+- llms.txt at the site root (written Dec 4, 2026): plain-text summary of
+  the studio and the six products for AI tools, per the llms.txt proposal
+  (H1 + summary + linked sections). It is documentation, not a ranking
+  lever — no AI system uses it to choose recommendations, and it must
+  never claim otherwise. Keep its product facts in sync with this spec.
   Skip link, focus-visible rings, one H1, semantic sections, alt text.
