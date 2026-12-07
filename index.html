@@ -175,6 +175,9 @@ h1,h2,h3,.d{font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line
 .social .sic svg{width:24px;height:24px}
 .social:hover{color:var(--txt)}
 .social:hover .sic{transform:translateY(-3px);border-color:rgba(83,219,255,.5);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.fav-btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:13px 22px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--txt);text-decoration:none;font-size:15px;font-weight:600;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.fav-btn svg{width:20px;height:20px}
+.fav-btn:hover{transform:translateY(-2px);border-color:rgba(83,219,255,.5);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;position:relative;overflow:hidden}
 .giant-cta{display:block;text-decoration:none;color:var(--txt);font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(2.6rem,10vw,8rem);text-wrap:balance;margin-bottom:56px}
@@ -502,6 +505,10 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
       <!-- <a class="social" role="listitem" href="X_URL" target="_blank" rel="noopener" aria-label="True North Interactive on X"><span class="sic" aria-hidden="true">[x svg]</span>X</a> -->
       <!-- <a class="social" role="listitem" href="FACEBOOK_URL" target="_blank" rel="noopener" aria-label="True North Interactive on Facebook"><span class="sic" aria-hidden="true">[facebook svg]</span>Facebook</a> -->
     </div>
+    <a class="fav-btn rv" href="https://www.google.com/preferences/favorites?q=truenorth-interactive.ca" target="_blank" rel="noopener" aria-label="Add True North Interactive to your Google favorites">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5L1.3 17.3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l3.9 2.9c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
+      Add us to Google favorites
+    </a>
   </div>
 </section>
 </main>
