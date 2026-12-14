@@ -88,6 +88,25 @@ h1,h2,h3,.d{font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line
 /* pointer tilt on real visuals — transform only, rAF-lerped, pointer-fine only */
 [data-tilt]{transform-style:preserve-3d;will-change:transform}
 /* ---------- hero product tiles (all six products, equal weight) ---------- */
+
+.hero{min-height:calc(100svh - 76px);display:flex;align-items:center;padding:clamp(40px,6vw,72px) 0 clamp(48px,6vw,80px);text-align:center}
+.hero-landing{position:relative;width:100%}
+.hero-landing .sub{max-width:760px;margin:0 auto}
+.hero-landing .cta-row{justify-content:center}
+.hero-fan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2.5vw,28px);margin-top:clamp(36px,5vw,56px)}
+.hero-fan figure{margin:0;width:min(200px,26vw);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0d1120}
+.hero-fan img{display:block;width:100%;height:auto;aspect-ratio:824/1830;object-fit:cover;object-position:top}
+.hero-fan .fan-l{transform:rotate(-5deg) translateY(14px)}
+.hero-fan .fan-c{width:min(228px,30vw);z-index:1}
+.hero-fan .fan-r{transform:rotate(5deg) translateY(14px)}
+.hero-fan figcaption{padding:8px 4px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--mut)}
+.scroll-cue{display:inline-block;margin-top:34px;color:var(--mut);text-decoration:none;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.scroll-cue span{display:block;font-size:1.2rem;animation:cueBob 1.8s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.scroll-cue span{animation:none}}
+.tiles-band{padding:clamp(40px,6vw,64px) 0 0}
+.tiles-band .hero-tiles{max-width:none;grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.tiles-band .hero-tiles{grid-template-columns:1fr 1fr}}
 .hero-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:440px}
 .htile{display:block;text-decoration:none;color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .htile:hover{transform:translateY(-3px);border-color:rgba(83,219,255,.45);box-shadow:var(--shadow)}
@@ -232,17 +251,23 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker hero-enter">Independent app studio — Ajax, Ontario</p>
-      <h1 id="hero-h" class="hero-enter d1">Apps worth <span class="hl">collecting.</span></h1>
-      <p class="sub hero-enter d2">True North Interactive is an independent studio building ScanVault, the trading-card scanner and digital binder collectors deserve — Hollowreign, a dark-fantasy saga where every victory earns a card — DawnQuest, an alarm that only turns off when you finish a quest — OUTBREAK, a zombie survival game live now on Roblox — Point Fingers, a who's-most-likely-to party game you can play right now in your browser — and On This Day, a new animated history story every day.</p>
-      <div class="cta-row hero-enter d3">
-        <a class="btn btn-gold" href="#apps">Explore the apps</a>
-        <a class="btn btn-ghost" href="#contact">Follow the journey</a>
-      </div>
+  <div class="wrap hero-landing">
+    <p class="kicker hero-enter">Independent app studio — Ajax, Ontario</p>
+    <h1 id="hero-h" class="hero-enter d1">Apps worth <span class="hl">collecting.</span></h1>
+    <p class="sub hero-enter d2">ScanVault, Hollowreign, DawnQuest, OUTBREAK, Point Fingers, and On This Day — six products built around collecting something, by one independent studio.</p>
+    <div class="cta-row hero-enter d3">
+      <a class="btn btn-gold" href="#apps">Explore the apps</a>
+      <a class="btn btn-ghost" href="#contact">Follow the journey</a>
     </div>
-    <nav class="hero-tiles hero-enter d4" aria-label="Our products">
+    <div class="hero-fan hero-enter d4" aria-hidden="true">
+      <figure class="fan-l"><img src="screenshots/dawnquest-quest-poster.webp" alt="" width="824" height="1830"><figcaption>DawnQuest</figcaption></figure>
+      <figure class="fan-c"><img src="screenshots/sv-home.webp" alt="" width="824" height="1830"><figcaption>ScanVault</figcaption></figure>
+      <figure class="fan-r"><img src="screenshots/pf-game.webp" alt="" width="824" height="1830"><figcaption>Point Fingers</figcaption></figure>
+    </div>
+    <a class="scroll-cue" href="#apps">The lineup<span aria-hidden="true">⌄</span></a>
+  </div>
+</section>
+<section class="tiles-band" aria-label="Our products"><div class="wrap"><nav class="hero-tiles hero-enter d4" aria-label="Our products">
       <a class="htile" href="#scanvault">
         <div class="ht-kicker gold">Trading-card scanner</div>
         <h3>ScanVault</h3>
@@ -279,9 +304,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
         <p>A new animated history story every day, in under a minute.</p>
         <span class="ht-status">Watch on YouTube</span>
       </a>
-    </nav>
-  </div>
-</section>
+    </nav></div></section>
 
 <!-- ================= TRUST STRIP ================= -->
 <div class="trust" role="list" aria-label="Studio facts">
