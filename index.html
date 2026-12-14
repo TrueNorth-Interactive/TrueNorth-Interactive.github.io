@@ -118,7 +118,7 @@ h1,h2,h3,.d{font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line
 @media(max-width:560px){.app-logo{width:52px;height:52px}.app-head{gap:14px}}
 .feat{list-style:none;margin:30px 0;display:grid;gap:14px}
 .feat li{display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.feat .fi{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(83,219,255,.1);border:1px solid rgba(83,219,255,.3);font-size:17px}
+.feat .fi{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid rgba(83,219,255,.35);box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .feat b{display:block;font-size:15.5px}
 .feat span{color:var(--mut);font-size:14.5px}
 .craft{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);display:grid;gap:10px}
@@ -309,11 +309,11 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
         <p class="sub">Scan any trading card and know what it's worth — then shelve it in your digital binder. One binder per TCG series, your whole collection organized, valued, and always with you. 7 days free with everything unlocked, then a $24.99 one-time purchase — yours forever, never a subscription. Cards you earn in our other games are always free to add, even after the trial ends.</p>
         <p class="sub">We're developers who collect. Every feature ships only if we'd want it in our own binders — honest prices, real odds, and tools that treat your collection like it matters. Because it does.</p>
         <ul class="feat">
-          <li><span class="fi" aria-hidden="true">▤</span><div><b>Digital binders, per series</b><span>Your entire collection organized like a real binder — valued, searchable, in your pocket.</span></div></li>
-          <li><span class="fi" aria-hidden="true">◇</span><div><b>7 days free, everything unlocked</b><span>The full app from day one — every feature, no caps, nothing held back.</span></div></li>
-          <li><span class="fi" aria-hidden="true">▦</span><div><b>Your binder stays yours</b><span>When the trial ends, your collection stays readable in your binder — always.</span></div></li>
-          <li><span class="fi" aria-hidden="true">◈</span><div><b>Graded values &amp; full price history</b><span>PSA and BGS estimates plus complete portfolio analytics.</span></div></li>
-          <li><span class="fi" aria-hidden="true">◉</span><div><b>eBay deal alerts</b><span>Watches your wishlist for underpriced listings.</span></div></li>
+          <li><img class="fi" src="icons/feat-binder.webp" alt="Open binder with cards in pockets" width="64" height="64" loading="lazy"><div><b>Digital binders, per series</b><span>Your entire collection organized like a real binder — valued, searchable, in your pocket.</span></div></li>
+          <li><img class="fi" src="icons/feat-trial.webp" alt="Open gold padlock with diamond" width="64" height="64" loading="lazy"><div><b>7 days free, everything unlocked</b><span>The full app from day one — every feature, no caps, nothing held back.</span></div></li>
+          <li><img class="fi" src="icons/feat-yours.webp" alt="Binder protected in a glowing shield" width="64" height="64" loading="lazy"><div><b>Your binder stays yours</b><span>When the trial ends, your collection stays readable in your binder — always.</span></div></li>
+          <li><img class="fi" src="icons/feat-graded.webp" alt="Graded card slab with rising price chart" width="64" height="64" loading="lazy"><div><b>Graded values &amp; full price history</b><span>PSA and BGS estimates plus complete portfolio analytics.</span></div></li>
+          <li><img class="fi" src="icons/feat-deals.webp" alt="Price tag, alert bell and magnifying glass over a card" width="64" height="64" loading="lazy"><div><b>eBay deal alerts</b><span>Watches your wishlist for underpriced listings.</span></div></li>
         </ul>
         <div class="craft" aria-label="How it's built">
           <p><span class="tick" aria-hidden="true">✓</span><span><b>On-device ML Kit OCR</b> — your card photos never leave your phone.</span></p>
