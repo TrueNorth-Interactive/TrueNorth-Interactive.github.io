@@ -46,33 +46,38 @@ const openBtn=document.getElementById('open');
 // VIEW/BROWSABLE filter, and failure can never land on Play.
 // browser_fallback_url points back at this page (code intact)
 // so a blocked dispatch stays here with the paste path.
-const selfUrl=location.origin+location.pathname+'?code='+encodeURIComponent(code);
-const intentUrl='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(selfUrl)+';end';
+// Dec 15 fix 4 (Dan 735: stays on page, copied, no open):
+// JS preventDefault+location.href loses Chrome's native
+// user-gesture intent dispatch inside Custom Tabs, and
+// fallback-to-self silently RELOADED the page (help timer
+// reset, screenshot showed no help). Now: native anchor
+// click (no preventDefault), explicit component intent
+// (bypasses filter matching), fallback=self&blocked=1 so
+// a blocked dispatch lands back here with help shown and
+// the button re-armed as plain scanvault:// for tap two.
+const params=new URLSearchParams(location.search);
+const blocked=params.get('blocked')==='1';
+const selfUrl=location.origin+location.pathname+'?code='+encodeURIComponent(code)+'&blocked=1';
+const intentUrl='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;package=com.truenorthinteractive.scanvault;component=com.truenorthinteractive.scanvault/com.cardvaluescanner.app.MainActivity;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(selfUrl)+';end';
 const plainUrl='scanvault://redeem?code='+encodeURIComponent(code);
-openBtn.href=intentUrl;
+openBtn.href=blocked?plainUrl:intentUrl;
 let timers=[];
 function cancelTimers(){timers.forEach(clearTimeout);timers=[]}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTimers()});
 window.addEventListener('pagehide',cancelTimers);
 window.addEventListener('blur',cancelTimers);
+function showHelp(){
+  const f=document.getElementById('fallback');
+  f.querySelector('p').textContent='ScanVault didn\'t open \u2014 this browser is blocking app links (common inside YouTube, TikTok and Instagram), or the app isn\'t installed yet. Your code is already copied: open ScanVault and paste it on the On This Day screen. Or open this page in Chrome and tap the button again.';
+  f.style.display='block';
+}
+if(blocked)showHelp();
 openBtn.addEventListener('click',e=>{
   if(!code){e.preventDefault();return}
-  e.preventDefault();
-  cancelTimers();
-  document.getElementById('fallback').style.display='none';
-  // Auto-copy first, while the tap gesture still authorizes it.
+  // No preventDefault: let Chrome dispatch the intent natively.
   try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{})}catch(_){}
-  location.href=intentUrl;
-  timers.push(setTimeout(()=>{
-    if(!document.hidden&&document.hasFocus())location.href=plainUrl;
-  },1200));
-  timers.push(setTimeout(()=>{
-    if(!document.hidden){
-      const f=document.getElementById('fallback');
-      f.querySelector('p').textContent='ScanVault didn\'t open — this browser is blocking app links (common inside YouTube, TikTok and Instagram), or the app isn\'t installed yet. Your code is already copied: open ScanVault and paste it on the On This Day screen. Or open this page in Chrome and tap the button again.';
-      f.style.display='block';
-    }
-  },2600));
+  cancelTimers();
+  timers.push(setTimeout(()=>{if(!document.hidden)showHelp()},2600));
 });
 document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied \u2713'}catch(_){e.target.textContent='Long-press the code above to copy'}};
 </script></body></html>
