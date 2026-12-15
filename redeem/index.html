@@ -1,84 +1,18 @@
 <!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collect your card — ScanVault</title><meta name="theme-color" content="#0b0e1a">
 <style>body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#0b0e1a;color:#eef2ff;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
-.card{max-width:420px}h1{font-size:28px;margin:0 0 8px}p{color:#aab4d4;line-height:1.5}
+.card{max-width:420px;width:100%}h1{font-size:28px;margin:0 0 8px}p{color:#aab4d4;line-height:1.5}
 .code{font-family:ui-monospace,monospace;font-size:19px;letter-spacing:.06em;background:#141a33;border:1px solid #2a3560;border-radius:14px;padding:16px;margin:20px 0;word-break:break-all}
-a.btn,button{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:999px;border:0;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:12px}
-a.btn{background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}button{background:#141a33;color:#eef2ff;border:1px solid #2a3560}
+button{display:block;width:100%;box-sizing:border-box;padding:18px 16px;border-radius:999px;border:0;font-size:17px;font-weight:700;cursor:pointer;margin-top:12px;background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}
 .small{font-size:13px;margin-top:18px}
-#fallback{display:none;margin-top:20px;border-top:1px solid #2a3560;padding-top:16px}
-#fallback a{color:#53dbff}
 .playbadge{display:block;margin:26px auto 0;width:min(280px,80%)}.playbadge img{width:100%;height:auto;display:block}</style></head><body><div class="card">
-<h1>Collect your card</h1><p>Tap below and ScanVault opens to collect your On This Day card.</p>
+<h1>Collect your card</h1><p>Copy the code, then open ScanVault — it collects your On This Day card automatically.</p>
 <div class="code" id="code">—</div>
-<a class="btn" id="open" href="#">Open in ScanVault</a>
-<button id="copy">Copy code instead</button>
-<div id="fallback">
-<p>ScanVault didn't open — this browser may be blocking app links (common inside YouTube, TikTok and Instagram), or the app isn't installed yet. Your code above is safe: tap Copy code, then open ScanVault — the newest version collects it automatically, and if it doesn't, paste the code on the On This Day screen. Or open this page in Chrome and tap the button again.</p>
-</div>
+<button id="copy">Copy code — then open ScanVault</button>
 <a class="playbadge" href="https://play.google.com/store/apps/details?id=com.truenorthinteractive.scanvault" aria-label="Get ScanVault on Google Play"><img src="google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
-<p class="small">No ScanVault yet? Save the code — it still works later.</p>
+<p class="small">No ScanVault yet? Save the code — it still works later. Older version? Paste the code on the On This Day screen.</p>
 </div><script>
-// Dec 15, 2026 fix 2: plain scanvault:// does NOTHING inside
-// YouTube/TikTok/Instagram in-app browsers — their WebView
-// shouldOverrideUrlLoading swallows unknown custom schemes
-// (ERR_UNKNOWN_URL_SCHEME suppressed, page stays put; Dan's phone
-// proved it). intent:// is the mechanism Android browsers parse
-// and dispatch as a real VIEW intent. Earlier failure was the
-// Play-fallback extra (Play) firing in those WebViews —
-// so: intent:// dispatch, layered (see fix 3 below):
-// 1) auto-copy the code (inside the tap gesture) so the paste
-//    path is already loaded if every launch attempt is blocked;
-// 2) intent:// dispatch; 3) if still visible+focused after a
-//    beat, plain scanvault:// (works in Chrome/Samsung);
-// 4) help + explicit Play link. Page never auto-redirects to
-// Play, so the code can never be dropped. App side is ready:
-// 730+ carries VIEW/BROWSABLE scanvault://redeem filter and the
-// consumed-link ledger makes a double-fire harmless.
 const code=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 document.getElementById('code').textContent=code||'No code in this link';
-const openBtn=document.getElementById('open');
-// Dec 15 fix 3 (Dan build 735 phone-proven): package= in the
-// intent URL is what sent him to the Play listing — Chrome's
-// rule: intent unhandled + package set + no fallback = Play
-// Store for that package, even installed, when the in-app
-// browser (YouTube Custom Tab) won't dispatch it. Without
-// package, resolution is by scheme/host against the app's
-// VIEW/BROWSABLE filter, and failure can never land on Play.
-// browser_fallback_url points back at this page (code intact)
-// so a blocked dispatch stays here with the paste path.
-// Dec 15 fix 4 (Dan 735: stays on page, copied, no open):
-// JS preventDefault+location.href loses Chrome's native
-// user-gesture intent dispatch inside Custom Tabs, and
-// fallback-to-self silently RELOADED the page (help timer
-// reset, screenshot showed no help). Now: native anchor
-// click (no preventDefault), explicit component intent
-// (bypasses filter matching), fallback=self&blocked=1 so
-// a blocked dispatch lands back here with help shown and
-// the button re-armed as plain scanvault:// for tap two.
-const params=new URLSearchParams(location.search);
-const blocked=params.get('blocked')==='1';
-const selfUrl=location.origin+location.pathname+'?code='+encodeURIComponent(code)+'&blocked=1';
-const intentUrl='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;package=com.truenorthinteractive.scanvault;component=com.truenorthinteractive.scanvault/com.cardvaluescanner.app.MainActivity;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(selfUrl)+';end';
-const plainUrl='scanvault://redeem?code='+encodeURIComponent(code);
-openBtn.href=blocked?plainUrl:intentUrl;
-let timers=[];
-function cancelTimers(){timers.forEach(clearTimeout);timers=[]}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTimers()});
-window.addEventListener('pagehide',cancelTimers);
-window.addEventListener('blur',cancelTimers);
-function showHelp(){
-  const f=document.getElementById('fallback');
-  f.querySelector('p').textContent='ScanVault didn\'t open \u2014 this browser is blocking app links (common inside YouTube, TikTok and Instagram), or the app isn\'t installed yet. Tap Copy code above, then open ScanVault \u2014 the newest version collects it automatically, and if it doesn\'t, paste the code on the On This Day screen. Or open this page in Chrome and tap the button again.';
-  f.style.display='block';
-}
-if(blocked)showHelp();
-openBtn.addEventListener('click',e=>{
-  if(!code){e.preventDefault();return}
-  // No preventDefault: let Chrome dispatch the intent natively.
-  try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{})}catch(_){}
-  cancelTimers();
-  timers.push(setTimeout(()=>{if(!document.hidden)showHelp()},2600));
-});
-document.getElementById('copy').onclick=async e=>{if(!code){e.target.textContent='No code in this link to copy';return}try{await navigator.clipboard.writeText(code);e.target.textContent='Copied \u2713'}catch(_){e.target.textContent='Long-press the code above to copy'}};
+document.getElementById('copy').onclick=async e=>{if(!code){e.target.textContent='No code in this link to copy';return}try{await navigator.clipboard.writeText(code);e.target.textContent='Copied ✓ Now open ScanVault'}catch(_){e.target.textContent='Long-press the code above to copy'}};
 </script></body></html>
