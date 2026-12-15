@@ -7,16 +7,17 @@ a.btn,button{display:block;width:100%;box-sizing:border-box;padding:16px;border-
 a.btn{background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}button{background:#141a33;color:#eef2ff;border:1px solid #2a3560}
 .small{font-size:13px;margin-top:18px}
 #fallback{display:none;margin-top:20px;border-top:1px solid #2a3560;padding-top:16px}
-#fallback a{color:#53dbff}</style></head><body><div class="card">
+#fallback a{color:#53dbff}
+.playbadge{display:block;margin:26px auto 0;width:min(280px,80%)}.playbadge img{width:100%;height:auto;display:block}</style></head><body><div class="card">
 <h1>Collect today's card</h1><p>Tap below and ScanVault opens with your On This Day card ready to collect.</p>
 <div class="code" id="code">—</div>
 <a class="btn" id="open" href="#">Open in ScanVault</a>
 <button id="copy">Copy code instead</button>
 <div id="fallback">
 <p>ScanVault didn't open — this browser may be blocking app links (common inside YouTube, TikTok and Instagram), or the app isn't installed yet. Your code above is safe: copy it, open ScanVault, and paste it on the On This Day screen. Or open this page in Chrome and tap the button again.</p>
-<p><a id="play" href="https://play.google.com/store/apps/details?id=com.truenorthinteractive.scanvault">Get ScanVault on Google Play</a></p>
 </div>
-<p class="small">No ScanVault yet? It's coming soon to Google Play — save the code, it still works later.</p>
+<a class="playbadge" href="https://play.google.com/store/apps/details?id=com.truenorthinteractive.scanvault" aria-label="Get ScanVault on Google Play"><img src="google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+<p class="small">No ScanVault yet? Save the code — it still works later.</p>
 </div><script>
 // Dec 15, 2026 fix 2: plain scanvault:// does NOTHING inside
 // YouTube/TikTok/Instagram in-app browsers — their WebView
@@ -68,7 +69,7 @@ window.addEventListener('pagehide',cancelTimers);
 window.addEventListener('blur',cancelTimers);
 function showHelp(){
   const f=document.getElementById('fallback');
-  f.querySelector('p').textContent='ScanVault didn\'t open \u2014 this browser is blocking app links (common inside YouTube, TikTok and Instagram), or the app isn\'t installed yet. Your code is already copied: open ScanVault and paste it on the On This Day screen. Or open this page in Chrome and tap the button again.';
+  f.querySelector('p').textContent='ScanVault didn\'t open \u2014 this browser is blocking app links (common inside YouTube, TikTok and Instagram), or the app isn\'t installed yet. Your code is already copied: just open ScanVault and it collects automatically. Or open this page in Chrome and tap the button again.';
   f.style.display='block';
 }
 if(blocked)showHelp();
