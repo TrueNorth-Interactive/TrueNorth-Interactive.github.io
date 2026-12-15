@@ -25,7 +25,7 @@ a.btn{background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}button{ba
 // proved it). intent:// is the mechanism Android browsers parse
 // and dispatch as a real VIEW intent. Earlier failure was the
 // Play-fallback extra (Play) firing in those WebViews —
-// so: intent:// WITH package, NO fallback extra. Layered:
+// so: intent:// dispatch, layered (see fix 3 below):
 // 1) auto-copy the code (inside the tap gesture) so the paste
 //    path is already loaded if every launch attempt is blocked;
 // 2) intent:// dispatch; 3) if still visible+focused after a
@@ -37,7 +37,17 @@ a.btn{background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}button{ba
 const code=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 document.getElementById('code').textContent=code||'No code in this link';
 const openBtn=document.getElementById('open');
-const intentUrl='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;package=com.truenorthinteractive.scanvault;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+// Dec 15 fix 3 (Dan build 735 phone-proven): package= in the
+// intent URL is what sent him to the Play listing — Chrome's
+// rule: intent unhandled + package set + no fallback = Play
+// Store for that package, even installed, when the in-app
+// browser (YouTube Custom Tab) won't dispatch it. Without
+// package, resolution is by scheme/host against the app's
+// VIEW/BROWSABLE filter, and failure can never land on Play.
+// browser_fallback_url points back at this page (code intact)
+// so a blocked dispatch stays here with the paste path.
+const selfUrl=location.origin+location.pathname+'?code='+encodeURIComponent(code);
+const intentUrl='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(selfUrl)+';end';
 const plainUrl='scanvault://redeem?code='+encodeURIComponent(code);
 openBtn.href=intentUrl;
 let timers=[];
