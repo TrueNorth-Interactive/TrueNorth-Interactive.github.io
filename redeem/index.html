@@ -5,16 +5,47 @@
 .code{font-family:ui-monospace,monospace;font-size:19px;letter-spacing:.06em;background:#141a33;border:1px solid #2a3560;border-radius:14px;padding:16px;margin:20px 0;word-break:break-all}
 a.btn,button{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:999px;border:0;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:12px}
 a.btn{background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}button{background:#141a33;color:#eef2ff;border:1px solid #2a3560}
-.small{font-size:13px;margin-top:18px}</style></head><body><div class="card">
+.small{font-size:13px;margin-top:18px}
+#fallback{display:none;margin-top:20px;border-top:1px solid #2a3560;padding-top:16px}
+#fallback a{color:#53dbff}</style></head><body><div class="card">
 <h1>Collect today's card</h1><p>Tap below and ScanVault opens with your On This Day card ready to collect.</p>
 <div class="code" id="code">—</div>
 <a class="btn" id="open" href="#">Open in ScanVault</a>
 <button id="copy">Copy code instead</button>
+<div id="fallback">
+<p>ScanVault didn't open — this browser may be blocking app links (common inside YouTube, TikTok and Instagram), or the app isn't installed yet. Your code above is safe: copy it, open ScanVault, and paste it on the On This Day screen. Or open this page in Chrome and tap the button again.</p>
+<p><a id="play" href="https://play.google.com/store/apps/details?id=com.truenorthinteractive.scanvault">Get ScanVault on Google Play</a></p>
+</div>
 <p class="small">No ScanVault yet? It's coming soon to Google Play — save the code, it still works later.</p>
 </div><script>
+// Dec 15, 2026 fix: the old button was an intent:// URL carrying
+// browser_fallback_url extra pointing at the Play listing. In in-app browsers
+// (YouTube/TikTok/Instagram WebViews) and Samsung Internet that
+// fallback fires even when ScanVault IS installed, landing on the
+// Play listing with the code dropped. Now: fire the plain
+// scanvault:// scheme (delegated to Android by Chrome, Samsung
+// Internet and WebViews alike), and if this page is STILL visible
+// after a beat, reveal help + an explicit Play link. The page never
+// auto-redirects, so the code can never be dropped by a fallback.
 const code=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 document.getElementById('code').textContent=code||'No code in this link';
-const play='https://play.google.com/store/apps/details?id=com.truenorthinteractive.scanvault';
-document.getElementById('open').href='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;package=com.truenorthinteractive.scanvault;S.browser_fallback_url='+encodeURIComponent(play)+';end';
+const openBtn=document.getElementById('open');
+openBtn.href='scanvault://redeem?code='+encodeURIComponent(code);
+let fallbackTimer=0;
+function cancelFallback(){if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=0}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelFallback()});
+window.addEventListener('pagehide',cancelFallback);
+window.addEventListener('blur',cancelFallback);
+openBtn.addEventListener('click',e=>{
+  if(!code){e.preventDefault();return}
+  cancelFallback();
+  fallbackTimer=setTimeout(()=>{
+    fallbackTimer=0;
+    if(!document.hidden)document.getElementById('fallback').style.display='block';
+  },1800);
+  // Let the anchor's scanvault:// navigation proceed (user gesture,
+  // so Android may prompt "Open in ScanVault?"). If nothing handles
+  // it, this page stays put and the timer reveals the fallback help.
+});
 document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Long-press the code above to copy'}};
 </script></body></html>
