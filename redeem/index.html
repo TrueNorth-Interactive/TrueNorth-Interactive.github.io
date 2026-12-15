@@ -18,34 +18,51 @@ a.btn{background:linear-gradient(135deg,#53dbff,#f5b942);color:#0b0e1a}button{ba
 </div>
 <p class="small">No ScanVault yet? It's coming soon to Google Play — save the code, it still works later.</p>
 </div><script>
-// Dec 15, 2026 fix: the old button was an intent:// URL carrying
-// browser_fallback_url extra pointing at the Play listing. In in-app browsers
-// (YouTube/TikTok/Instagram WebViews) and Samsung Internet that
-// fallback fires even when ScanVault IS installed, landing on the
-// Play listing with the code dropped. Now: fire the plain
-// scanvault:// scheme (delegated to Android by Chrome, Samsung
-// Internet and WebViews alike), and if this page is STILL visible
-// after a beat, reveal help + an explicit Play link. The page never
-// auto-redirects, so the code can never be dropped by a fallback.
+// Dec 15, 2026 fix 2: plain scanvault:// does NOTHING inside
+// YouTube/TikTok/Instagram in-app browsers — their WebView
+// shouldOverrideUrlLoading swallows unknown custom schemes
+// (ERR_UNKNOWN_URL_SCHEME suppressed, page stays put; Dan's phone
+// proved it). intent:// is the mechanism Android browsers parse
+// and dispatch as a real VIEW intent. Earlier failure was the
+// Play-fallback extra (Play) firing in those WebViews —
+// so: intent:// WITH package, NO fallback extra. Layered:
+// 1) auto-copy the code (inside the tap gesture) so the paste
+//    path is already loaded if every launch attempt is blocked;
+// 2) intent:// dispatch; 3) if still visible+focused after a
+//    beat, plain scanvault:// (works in Chrome/Samsung);
+// 4) help + explicit Play link. Page never auto-redirects to
+// Play, so the code can never be dropped. App side is ready:
+// 730+ carries VIEW/BROWSABLE scanvault://redeem filter and the
+// consumed-link ledger makes a double-fire harmless.
 const code=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 document.getElementById('code').textContent=code||'No code in this link';
 const openBtn=document.getElementById('open');
-openBtn.href='scanvault://redeem?code='+encodeURIComponent(code);
-let fallbackTimer=0;
-function cancelFallback(){if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=0}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelFallback()});
-window.addEventListener('pagehide',cancelFallback);
-window.addEventListener('blur',cancelFallback);
+const intentUrl='intent://redeem?code='+encodeURIComponent(code)+'#Intent;scheme=scanvault;package=com.truenorthinteractive.scanvault;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+const plainUrl='scanvault://redeem?code='+encodeURIComponent(code);
+openBtn.href=intentUrl;
+let timers=[];
+function cancelTimers(){timers.forEach(clearTimeout);timers=[]}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTimers()});
+window.addEventListener('pagehide',cancelTimers);
+window.addEventListener('blur',cancelTimers);
 openBtn.addEventListener('click',e=>{
   if(!code){e.preventDefault();return}
-  cancelFallback();
-  fallbackTimer=setTimeout(()=>{
-    fallbackTimer=0;
-    if(!document.hidden)document.getElementById('fallback').style.display='block';
-  },1800);
-  // Let the anchor's scanvault:// navigation proceed (user gesture,
-  // so Android may prompt "Open in ScanVault?"). If nothing handles
-  // it, this page stays put and the timer reveals the fallback help.
+  e.preventDefault();
+  cancelTimers();
+  document.getElementById('fallback').style.display='none';
+  // Auto-copy first, while the tap gesture still authorizes it.
+  try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{})}catch(_){}
+  location.href=intentUrl;
+  timers.push(setTimeout(()=>{
+    if(!document.hidden&&document.hasFocus())location.href=plainUrl;
+  },1200));
+  timers.push(setTimeout(()=>{
+    if(!document.hidden){
+      const f=document.getElementById('fallback');
+      f.querySelector('p').textContent='ScanVault didn\'t open — this browser is blocking app links (common inside YouTube, TikTok and Instagram), or the app isn\'t installed yet. Your code is already copied: open ScanVault and paste it on the On This Day screen. Or open this page in Chrome and tap the button again.';
+      f.style.display='block';
+    }
+  },2600));
 });
-document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Long-press the code above to copy'}};
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied \u2713'}catch(_){e.target.textContent='Long-press the code above to copy'}};
 </script></body></html>
