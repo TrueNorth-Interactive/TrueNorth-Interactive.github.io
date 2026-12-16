@@ -35,6 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <noscript><style>.rv{opacity:1 !important;transform:none !important}.hero-enter{animation:none !important}
+
 </style></noscript>
 <style>
 :root{
@@ -357,6 +358,22 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 }
 .hero-fan .fan-c2 figcaption{left:57% !important}
 .app-hero .pill{background:rgba(5,7,15,.55);color:#eef1ff;border-color:rgba(255,255,255,.28)}
+/* Dec 16 fix-everything: dedicated SV/PF scene art + centred hero headings (Dan law) */
+.app-hero::after{background:radial-gradient(820px 520px at 50% 72%,rgba(7,10,22,.78),rgba(7,10,22,.28) 62%,transparent 82%),linear-gradient(180deg,rgba(7,10,22,.38),transparent 34%,rgba(11,14,26,.88) 100%)}
+.ah-in{justify-items:center;text-align:center}
+.ah-copy{margin:0 auto}
+.ah-pitch{margin-left:auto;margin-right:auto}
+.ah-sv .ah-bg{object-position:68% center;filter:brightness(.88) saturate(1.08)}
+.ah-pf .ah-bg{object-fit:cover;object-position:center 30%;height:100%;filter:brightness(.86) saturate(1.08)}
+.hero-worlds img:nth-child(1){object-position:72% center}
+.hero-worlds img:nth-child(6){object-position:50% 30%}
+@media(max-width:820px){
+ .ah-in{text-align:center}
+ .ah-pitch{margin-left:auto;margin-right:auto}
+ .app-hero::after{background:radial-gradient(560px 460px at 50% 76%,rgba(7,10,22,.84),rgba(7,10,22,.34) 64%,transparent 84%),linear-gradient(180deg,rgba(7,10,22,.34),transparent 30%,rgba(11,14,26,.94) 88%)}
+ .ah-sv .ah-bg{object-position:74% center}
+ .ah-pf .ah-bg{object-position:center 26%}
+}
 </style>
 </head>
 <body>
@@ -381,12 +398,12 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-worlds" aria-hidden="true">
-      <img src="screenshots/hero-scanvault.webp" alt="" width="479" height="500">
+      <img src="screenshots/hero-scanvault-v2.webp" alt="" width="1600" height="900">
       <img src="screenshots/hero-missions.webp" alt="" width="787" height="1100">
       <img src="screenshots/hero-hollowreign.webp" alt="" width="550" height="1100">
       <img src="screenshots/hero-outbreak.webp" alt="" width="1024" height="1024">
       <img src="screenshots/hero-dawnquest.webp" alt="" width="1100" height="1100">
-      <img src="screenshots/hero-pointfingers.webp" alt="" width="512" height="512">
+      <img src="screenshots/hero-pointfingers-v2.webp" alt="" width="1600" height="900">
       <img src="screenshots/hero-onthisday.webp" alt="" width="1100" height="619">
     </div>
   
@@ -469,7 +486,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     <p class="sub rv" style="margin-bottom:clamp(32px,4vw,56px)">Two you can play now. The rest are on the way.</p>
 
     <article class="app-block rv" id="scanvault" aria-labelledby="sv-h">
-      <div class="app-hero ah-sv rv"><img class="ah-bg" src="screenshots/hero-scanvault.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Now in beta</p><h2 class="ah-title">ScanVault</h2><p class="ah-pitch">Scan a card. Know its worth.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p></div></div></div>
+      <div class="app-hero ah-sv rv"><img class="ah-bg" src="screenshots/hero-scanvault-v2.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Now in beta</p><h2 class="ah-title" id="sv-h">ScanVault</h2><p class="ah-pitch">Scan a card. Know its worth.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p></div></div></div>
       <div class="app-copy">
         <p class="sub">Scan any trading card and know what it's worth — then shelve it in your digital binder. One binder per TCG series, your whole collection organized, valued, and always with you. 7 days free with everything unlocked, then a $24.99 one-time purchase — yours forever, never a subscription. Cards you earn in our other games are always free to add, even after the trial ends.</p>
         <p class="sub">We're developers who collect. Every feature ships only if we'd want it in our own binders — honest prices, real odds, and tools that treat your collection like it matters. Because it does.</p>
@@ -506,7 +523,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 
 
     <article class="app-block rv" id="missionsfortwo" aria-labelledby="mft-h">
-      <div class="app-hero ah-mft rv"><img class="ah-bg" src="screenshots/hero-missions.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Partner quest game</p><h2 class="ah-title">Missions for Two</h2><p class="ah-pitch">Send your partner on a real mission.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p></div></div></div>
+      <div class="app-hero ah-mft rv"><img class="ah-bg" src="screenshots/hero-missions.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Partner quest game</p><h2 class="ah-title" id="mft-h">Missions for Two</h2><p class="ah-pitch">Send your partner on a real mission.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p></div></div></div>
       <div class="app-copy">
         <p class="sub">Send your partner real missions on a real map. One of you is the Giver, dropping markers and calling the shots; the other is the Receiver, out in the world getting it done — coffee run, photo proof, back before the timer runs out. Swap roles any time.</p>
         <p class="sub">Finished missions pay out hearts. Hearts trade for favours — the good kind, the ones you actually want. And a four-level relationship meter keeps score of how hot things are running, from Running on Empty to Hot Together.</p>
@@ -532,7 +549,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     </article>
 
     <article class="app-block rv" id="hollowreign" aria-labelledby="hr-h">
-      <div class="app-hero ah-hr rv"><img class="ah-bg" src="screenshots/hero-hollowreign.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Dark-fantasy saga</p><h2 class="ah-title">Hollowreign</h2><p class="ah-pitch">Guardian cards as towers. Hold the breach.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon</span></p></div></div></div>
+      <div class="app-hero ah-hr rv"><img class="ah-bg" src="screenshots/hero-hollowreign.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Dark-fantasy saga</p><h2 class="ah-title" id="hr-h">Hollowreign</h2><p class="ah-pitch">Guardian cards as towers. Hold the breach.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon</span></p></div></div></div>
       <div class="app-copy">
         <p class="sub">A dark-fantasy tower-defense saga. Collect guardian cards as towers, name your Warden, hold the breach — every victory earns a card.</p>
         <ul class="hr-points">
@@ -555,7 +572,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     </article>
 
     <article class="app-block rv" id="outbreak" aria-labelledby="ob-h">
-      <div class="app-hero ah-ob rv"><img class="ah-bg" src="screenshots/hero-outbreak.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Roblox survival</p><h2 class="ah-title">OUTBREAK</h2><p class="ah-pitch">Die, and you join them.</p><p><a class="pill" style="text-decoration:none" href="https://www.roblox.com/games/119609872282173/OUTBREAK" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Play now on Roblox ↗</a></p></div></div></div>
+      <div class="app-hero ah-ob rv"><img class="ah-bg" src="screenshots/hero-outbreak.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Roblox survival</p><h2 class="ah-title" id="ob-h">OUTBREAK</h2><p class="ah-pitch">Die, and you join them.</p><p><a class="pill" style="text-decoration:none" href="https://www.roblox.com/games/119609872282173/OUTBREAK" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Play now on Roblox ↗</a></p></div></div></div>
       <div class="app-copy">
         <p class="sub">A zombie survival extraction game. Cross a massive living city, scavenge weapons, fight your way to the helicopter — and if you die, you don't respawn. You join them. Hunt your friends as one of the infected.</p>
         <ul class="hr-points">
@@ -574,7 +591,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     </article>
 
     <article class="app-block rv" id="dawnquest" aria-labelledby="mm-h">
-      <div class="app-hero ah-dq rv"><img class="ah-bg" src="screenshots/hero-dawnquest.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Alarm that wakes you</p><h2 class="ah-title">DawnQuest</h2><p class="ah-pitch">The alarm stops when the quest is done.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>In testing</span></p></div></div></div>
+      <div class="app-hero ah-dq rv"><img class="ah-bg" src="screenshots/hero-dawnquest.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Alarm that wakes you</p><h2 class="ah-title" id="mm-h">DawnQuest</h2><p class="ah-pitch">The alarm stops when the quest is done.</p><p><span class="pill"><span class="pulse" aria-hidden="true"></span>In testing</span></p></div></div></div>
       <div class="app-copy">
         <p class="sub">An alarm that only turns off when you finish a quest. No snooze trap — dance, push-ups, maths, a photo match, and you are actually out of bed.</p>
         <ul class="hr-points">
@@ -600,7 +617,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     </article>
 
     <article class="app-block rv" id="pointfingers" aria-labelledby="pf-h">
-      <div class="app-hero ah-pf rv"><img class="ah-bg" src="screenshots/hero-pointfingers.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Party game</p><h2 class="ah-title">Point Fingers</h2><p class="ah-pitch">Point at who fits. Take the roast.</p><p><a class="pill" style="text-decoration:none" href="https://point-fingers.pages.dev" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Play now — free on the web ↗</a></p></div></div></div>
+      <div class="app-hero ah-pf rv"><img class="ah-bg" src="screenshots/hero-pointfingers-v2.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">Party game</p><h2 class="ah-title" id="pf-h">Point Fingers</h2><p class="ah-pitch">Point at who fits. Take the roast.</p><p><a class="pill" style="text-decoration:none" href="https://point-fingers.pages.dev" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Play now — free on the web ↗</a></p></div></div></div>
       <div class="app-copy">
         <p class="sub">The who's-most-likely-to party game. A question drops, everyone points at who fits best — the most-pointed-at player takes the roast, and the night ends with an Awards Show. Pass the phone, no install needed.</p>
         <p class="sub">Eight editions — Kids, Family, Sports, Teens, Friends, Work, Adults, Spicy. The host picks one sealed edition per room, and it stays sealed all night.</p>
@@ -626,7 +643,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     </article>
 
     <article class="app-block rv" id="onthisday" aria-labelledby="otd-h">
-      <div class="app-hero ah-otd rv"><img class="ah-bg" src="screenshots/hero-onthisday.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">History Shorts</p><h2 class="ah-title">On This Day</h2><p class="ah-pitch">History happened today.</p><p><a class="pill" style="text-decoration:none" href="https://www.youtube.com/@thisdaydaily" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Watch now — free on YouTube ↗</a></p></div></div></div>
+      <div class="app-hero ah-otd rv"><img class="ah-bg" src="screenshots/hero-onthisday.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">History Shorts</p><h2 class="ah-title" id="otd-h">On This Day</h2><p class="ah-pitch">History happened today.</p><p><a class="pill" style="text-decoration:none" href="https://www.youtube.com/@thisdaydaily" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Watch now — free on YouTube ↗</a></p></div></div></div>
       <div class="app-copy">
         <p class="sub">History happened today. Every day, something incredible happened on this date — and we tell its story in under 60 seconds. Verified facts, beautiful animation, zero fluff. A new story every day.</p>
         <ul class="hr-points">
@@ -689,8 +706,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
         <span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
         TikTok
       </a>
-      <!-- <a class="social" role="listitem" href="X_URL" target="_blank" rel="noopener" aria-label="True North Interactive on X"><span class="sic" aria-hidden="true">[x svg]</span>X</a> -->
-      <!-- <a class="social" role="listitem" href="FACEBOOK_URL" target="_blank" rel="noopener" aria-label="True North Interactive on Facebook"><span class="sic" aria-hidden="true">[facebook svg]</span>Facebook</a> -->
     </div>
   </div>
 </section>
