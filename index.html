@@ -36,6 +36,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <noscript><style>.rv{opacity:1 !important;transform:none !important}.hero-enter{animation:none !important}
 
+
+/* Dec 16: character slices + B&W archival OTD slice (Dan) */
+.hero-worlds img{object-position:center center}
+.hero-worlds img:nth-child(7){filter:grayscale(1) contrast(1.05);animation:otdKenBurns 18s ease-in-out infinite alternate}
+@keyframes otdKenBurns{from{transform:scale(1.12) translateY(-1.5%)}to{transform:scale(1.12) translateY(1.5%)}}
+.ah-otd .ah-bg{filter:grayscale(1) brightness(.8) contrast(1.05)}
+@media (prefers-reduced-motion:reduce){.hero-worlds img:nth-child(7){animation:none}}
+.feat .fi-card{object-fit:contain;background:#14102e;padding:3px}
 </style></noscript>
 <style>
 :root{
@@ -398,13 +406,13 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-worlds" aria-hidden="true">
-      <img src="screenshots/hero-scanvault-v2.webp" alt="" width="1600" height="900">
-      <img src="screenshots/hero-missions.webp" alt="" width="787" height="1100">
-      <img src="screenshots/hero-hollowreign.webp" alt="" width="550" height="1100">
-      <img src="screenshots/hero-outbreak.webp" alt="" width="1024" height="1024">
-      <img src="screenshots/hero-dawnquest.webp" alt="" width="1100" height="1100">
-      <img src="screenshots/hero-pointfingers-v2.webp" alt="" width="1600" height="900">
-      <img src="screenshots/hero-onthisday.webp" alt="" width="1100" height="619">
+      <img src="screenshots/slice-scanvault-v1.webp" alt="" width="480" height="1600">
+      <img src="screenshots/slice-missions-v1.webp" alt="" width="480" height="1600">
+      <img src="screenshots/slice-hollowreign-v2.webp" alt="" width="480" height="1600">
+      <img src="screenshots/slice-outbreak-v1.webp" alt="" width="480" height="1600">
+      <img src="screenshots/slice-dawnquest-v1.webp" alt="" width="480" height="1600">
+      <img src="screenshots/slice-pointfingers-v1.webp" alt="" width="480" height="1600">
+      <img src="screenshots/slice-onthisday-v1.webp" alt="" width="480" height="1600">
     </div>
   
   <div class="wrap hero-landing">
@@ -531,7 +539,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><img class="fi" src="icons/feat-missions-map.webp" alt="Mission marker pinned on the real map" width="64" height="64" loading="lazy"><div><b>Real missions, real map</b><span>Drop a marker anywhere, set the hearts and the deadline, and their phone rings with the mission.</span></div></li>
           <li><img class="fi" src="icons/feat-missions-heart.webp" alt="Bandaged heart — the relationship meter" width="64" height="64" loading="lazy"><div><b>Hearts &amp; the relationship meter</b><span>Complete missions to raise it. Decline, expire or go quiet and it drops — spending hearts never does.</span></div></li>
           <li><img class="fi" src="icons/feat-missions-favor.webp" alt="Gift box — trade hearts for favours" width="64" height="64" loading="lazy"><div><b>Trade hearts for favours</b><span>Bank hearts from missions, then cash them in for favours your partner approves.</span></div></li>
-          <li><img class="fi" src="icons/feat-missions-cards.webp" alt="Missions for Two collector card back — palms at sunset" width="64" height="64" loading="lazy"><div><b>Cards, chat &amp; a scorecard</b><span>30 collector cards to earn, partner chat with voice memos, and a head-to-head scorecard for bragging rights.</span></div></li>
+          <li><img class="fi fi-card" src="icons/feat-missions-cards-v2.webp" alt="Missions for Two collector card back — palms at sunset" width="64" height="64" loading="lazy"><div><b>Cards, chat &amp; a scorecard</b><span>30 collector cards to earn, partner chat with voice memos, and a head-to-head scorecard for bragging rights.</span></div></li>
         </ul>
         <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p>
         <p class="launch-note">In closed beta now. Launching on Google Play — 7 days free with everything unlocked, then a $4.99 one-time unlock that covers both of you. <a href="#contact">Follow along</a> for the release date.</p>
@@ -643,7 +651,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
     </article>
 
     <article class="app-block rv" id="onthisday" aria-labelledby="otd-h">
-      <div class="app-hero ah-otd rv"><img class="ah-bg" src="screenshots/hero-onthisday.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">History Shorts</p><h2 class="ah-title" id="otd-h">On This Day</h2><p class="ah-pitch">History happened today.</p><p><a class="pill" style="text-decoration:none" href="https://www.youtube.com/@thisdaydaily" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Watch now — free on YouTube ↗</a></p></div></div></div>
+      <div class="app-hero ah-otd rv"><img class="ah-bg" src="screenshots/hero-onthisday-v2.webp" alt="" loading="lazy"><div class="ah-in"><div class="ah-copy"><p class="kicker">History Shorts</p><h2 class="ah-title" id="otd-h">On This Day</h2><p class="ah-pitch">History happened today.</p><p><a class="pill" style="text-decoration:none" href="https://www.youtube.com/@thisdaydaily" target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Watch now — free on YouTube ↗</a></p></div></div></div>
       <div class="app-copy">
         <p class="sub">History happened today. Every day, something incredible happened on this date — and we tell its story in under 60 seconds. Verified facts, beautiful animation, zero fluff. A new story every day.</p>
         <ul class="hr-points">
