@@ -382,6 +382,31 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
  .ah-sv .ah-bg{object-position:74% center}
  .ah-pf .ah-bg{object-position:center 26%}
 }
+/* Dec 17: split-flap hero headline (Dan) — sizer span holds final glyph width, zero layout shift */
+.flap-word{display:inline-block;white-space:nowrap}
+.flap-char{position:relative;display:inline-block}
+.flap-sizer{visibility:hidden}
+.flap-face{position:absolute;inset:0;text-align:center;transform-origin:50% 52%;backface-visibility:hidden;will-change:transform}
+.hero h1 .hl .flap-face{background:linear-gradient(92deg,#ffd166,#f2b73c 45%,#ff7a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flap-char.settled .flap-face{animation:flapSettle .45s ease-out}
+@keyframes flapSettle{0%{filter:brightness(1.9)}100%{filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){.flap-char.settled .flap-face{animation:none}}
+/* Dec 17: ScanVault before/after drag wipe (Dan) */
+.sv-wipe-wrap{max-width:560px;margin:56px auto 0}
+.sv-wipe-wrap h3{text-align:center;font-size:clamp(1.5rem,3.4vw,2rem);margin-bottom:10px}
+.sv-wipe-cap{color:var(--mut);font-size:15px;text-align:left;margin-bottom:18px}
+.sv-wipe{--wipe:50%;position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:1060/870;background:#070a16;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.sv-wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.sv-wipe-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--wipe))}
+.sv-wipe-tag{position:absolute;top:14px;z-index:3;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(5,7,15,.78);border:1px solid rgba(255,255,255,.25);color:#fff;pointer-events:none}
+.sv-wipe-tag.before{left:14px}
+.sv-wipe-tag.after{right:14px;border-color:rgba(242,183,60,.65);color:#ffd166}
+.sv-price{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:clamp(11px,2.6vw,14px);font-weight:800;color:#1a1405;background:linear-gradient(180deg,#ffd166,#f2b73c);border-radius:999px;padding:4px 11px;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none}
+.sv-total{position:absolute;right:14px;bottom:14px;z-index:2;font-size:clamp(12px,2.8vw,15px);font-weight:700;color:#fff;background:rgba(5,7,15,.82);border:1px solid rgba(242,183,60,.6);border-radius:14px;padding:8px 14px;pointer-events:none}
+.sv-total b{color:#ffd166}
+.sv-wipe-handle{position:absolute;top:0;bottom:0;left:var(--wipe);width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,#ffd166 18%,#ffd166 82%,transparent);z-index:4;pointer-events:none}
+.sv-wipe-grip{position:absolute;top:50%;left:var(--wipe);transform:translate(-50%,-50%);z-index:5;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#ffd166,#f2b73c);color:#1a1405;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 0 4px rgba(242,183,60,.22);pointer-events:none}
+.sv-wipe:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -512,6 +537,25 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
         </div>
         <p><span class="pill" style="margin-top:26px"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p>
         <p class="launch-note">Launching on Google Play. <a href="#contact">Follow along</a> for the release date.</p>
+      </div>
+      <div class="sv-wipe-wrap">
+        <h3>Your binder, priced.</h3>
+        <p class="sv-wipe-cap">Same binder, two ways of seeing it. Drag the handle — ScanVault prices every card and totals the whole collection.</p>
+        <div class="sv-wipe" id="sv-wipe" role="slider" tabindex="0" aria-label="Before and after ScanVault comparison. Drag, or use the arrow keys, to reveal the priced binder." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half revealed">
+          <img src="screenshots/sv-wipe-before-v1.webp" alt="" width="1060" height="870" loading="lazy">
+          <div class="sv-wipe-after" aria-hidden="true">
+            <img src="screenshots/sv-wipe-after-v1.webp" alt="" width="1060" height="870" loading="lazy">
+            <span class="sv-price" style="left:42%;top:37%">CA$268</span>
+            <span class="sv-price" style="left:61%;top:40%">CA$412</span>
+            <span class="sv-price" style="left:81%;top:42%">CA$193</span>
+            <span class="sv-price" style="left:46%;top:59%">CA$147</span>
+            <span class="sv-total">Total <b>CA$4,577</b></span>
+          </div>
+          <span class="sv-wipe-tag before">Before</span>
+          <span class="sv-wipe-tag after">With ScanVault</span>
+          <div class="sv-wipe-handle" aria-hidden="true"></div>
+          <div class="sv-wipe-grip" aria-hidden="true"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="#1a1405" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 3 8l5 6M18 2l5 6-5 6"/></svg></div>
+        </div>
       </div>
       <div class="phones" aria-label="ScanVault app screenshots">
         <figure class="phone" data-tilt>
@@ -739,6 +783,121 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 (function(){
   "use strict";
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* split-flap hero headline — letters flip through the alphabet into place, once, on load */
+  (function(){
+    var h1 = document.getElementById('hero-h');
+    if (!h1 || reduce) return;
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    var chars = [];
+    function splitNode(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var word = document.createElement('span');
+            word.className = 'flap-word'; word.setAttribute('aria-hidden', 'true');
+            part.split('').forEach(function(ch){
+              var wrap = document.createElement('span'); wrap.className = 'flap-char';
+              var sizer = document.createElement('span'); sizer.className = 'flap-sizer'; sizer.textContent = ch;
+              var face = document.createElement('span'); face.className = 'flap-face'; face.textContent = ch;
+              wrap.appendChild(sizer); wrap.appendChild(face); word.appendChild(wrap);
+              chars.push({ wrap: wrap, face: face, final: ch });
+            });
+            frag.appendChild(word);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) { splitNode(child); }
+      });
+    }
+    splitNode(h1);
+    var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    function flipChar(c, delay){
+      var flips = 4 + Math.floor(Math.random() * 3), done = 0;
+      function step(){
+        if (done >= flips) {
+          c.face.textContent = c.final;
+          c.face.style.transition = 'transform .16s ease-out';
+          c.face.style.transform = 'rotateX(0deg)';
+          c.wrap.classList.add('settled');
+          return;
+        }
+        done++;
+        c.face.style.transition = 'transform .07s ease-in';
+        c.face.style.transform = 'rotateX(-88deg)';
+        setTimeout(function(){
+          c.face.textContent = done >= flips ? c.final : glyphs[Math.floor(Math.random() * glyphs.length)];
+          c.face.style.transition = 'none';
+          c.face.style.transform = 'rotateX(88deg)';
+          requestAnimationFrame(function(){ requestAnimationFrame(step); });
+        }, 72);
+      }
+      setTimeout(step, delay);
+    }
+    var started = false;
+    function start(){
+      if (started) return; started = true;
+      chars.forEach(function(c, i){ flipChar(c, 120 + i * 40); });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(start);
+      setTimeout(start, 500);
+    } else { start(); }
+  })();
+  /* ScanVault before/after wipe — pointer drag + keyboard, one gentle nudge on first view */
+  (function(){
+    var wipe = document.getElementById('sv-wipe');
+    if (!wipe) return;
+    var pct = 50, interacted = false;
+    function setPct(p){
+      pct = Math.max(2, Math.min(98, p));
+      wipe.style.setProperty('--wipe', pct + '%');
+      wipe.setAttribute('aria-valuenow', String(Math.round(pct)));
+      wipe.setAttribute('aria-valuetext', Math.round(pct) + '% revealed');
+    }
+    function fromEvent(e){
+      var r = wipe.getBoundingClientRect();
+      setPct(((e.clientX - r.left) / r.width) * 100);
+    }
+    var dragging = false;
+    wipe.addEventListener('pointerdown', function(e){
+      dragging = true; interacted = true;
+      wipe.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    wipe.addEventListener('pointermove', function(e){ if (dragging) fromEvent(e); });
+    ['pointerup', 'pointercancel'].forEach(function(t){
+      wipe.addEventListener(t, function(){ dragging = false; });
+    });
+    wipe.addEventListener('keydown', function(e){
+      var step = e.shiftKey ? 10 : 4;
+      if (e.key === 'ArrowLeft') { interacted = true; setPct(pct - step); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { interacted = true; setPct(pct + step); e.preventDefault(); }
+      else if (e.key === 'Home') { interacted = true; setPct(2); e.preventDefault(); }
+      else if (e.key === 'End') { interacted = true; setPct(98); e.preventDefault(); }
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      var io2 = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          io2.disconnect();
+          if (interacted) return;
+          var t0 = null;
+          function nudge(ts){
+            if (interacted) return;
+            if (!t0) t0 = ts;
+            var t = (ts - t0) / 1400;
+            if (t >= 1) { setPct(50); return; }
+            setPct(50 + Math.sin(t * Math.PI * 2) * 13 * (1 - t));
+            requestAnimationFrame(nudge);
+          }
+          requestAnimationFrame(nudge);
+        });
+      }, { threshold: 0.45 });
+      io2.observe(wipe);
+    }
+  })();
   /* pointer tilt on real visuals — transform only, rAF-lerped, pointer-fine only */
   var fine = window.matchMedia('(pointer: fine)').matches;
   if (fine && !reduce) {
