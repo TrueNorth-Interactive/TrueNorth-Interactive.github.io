@@ -1,8 +1,8 @@
 # True North Interactive
 
-> Independent app studio in Ajax, Ontario, Canada, building seven apps: ScanVault, Missions for Two, Hollowreign, DawnQuest, OUTBREAK, Point Fingers, and On This Day.
+> Independent app studio in Ontario, Canada, building seven apps: ScanVault, Missions for Two, Hollowreign, DawnQuest, OUTBREAK, Point Fingers, and On This Day.
 
-True North Interactive is an independent app studio based in Ajax, Ontario. It builds apps around collecting: cards, guardians, quests, survival, bragging rights, and stories. The studio creed: try it free first, one-time pricing instead of subscriptions, no tricks to make you pay.
+True North Interactive is an independent app studio based in Ontario, Canada. It builds apps around collecting: cards, guardians, quests, survival, bragging rights, and stories. The studio creed: try it free first, one-time pricing instead of subscriptions, no tricks to make you pay.
 
 ## Products
 
