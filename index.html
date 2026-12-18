@@ -204,9 +204,6 @@ h1,h2,h3,.d{font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line
 .social .sic svg{width:24px;height:24px}
 .social:hover{color:var(--txt)}
 .social:hover .sic{transform:translateY(-3px);border-color:rgba(83,219,255,.5);box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.fav-btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:13px 22px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--txt);text-decoration:none;font-size:15px;font-weight:600;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.fav-btn svg{width:20px;height:20px}
-.fav-btn:hover{transform:translateY(-2px);border-color:rgba(83,219,255,.5);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;position:relative;overflow:hidden}
 .giant-cta{display:block;text-decoration:none;color:var(--txt);font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(2.6rem,10vw,8rem);text-wrap:balance;margin-bottom:56px}
@@ -407,6 +404,19 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 .sv-wipe-handle{position:absolute;top:0;bottom:0;left:var(--wipe);width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,#ffd166 18%,#ffd166 82%,transparent);z-index:4;pointer-events:none}
 .sv-wipe-grip{position:absolute;top:50%;left:var(--wipe);transform:translate(-50%,-50%);z-index:5;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#ffd166,#f2b73c);color:#1a1405;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 0 4px rgba(242,183,60,.22);pointer-events:none}
 .sv-wipe:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* Dec 17: AI-tell audit (Dan) — flat brand color over decorative gradients/glows.
+   Kept: legibility scrims, hero status pills, product brand colors, artwork. */
+.hero::before{display:none}
+.hero-glow{display:none}
+#studio .studio-card::before{display:none}
+.hero h1 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gold)}
+.hero h1 .hl .flap-face{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gold)}
+.ah-sv{background:#0d1531}.ah-mft{background:#2b0a3d}.ah-hr{background:#171021}
+.ah-ob{background:#200d12}.ah-dq{background:#1c1830}.ah-pf{background:#1a1030}.ah-otd{background:#141126}
+.sv-price{background:var(--gold)}
+.sv-wipe-grip{background:var(--gold)}
+.sv-wipe-handle{background:var(--gold)}
 </style>
 </head>
 <body>
@@ -429,7 +439,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 <main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-labelledby="hero-h">
-  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-worlds" aria-hidden="true">
       <img src="screenshots/slice-scanvault-v1.webp" alt="" width="480" height="1600">
       <img src="screenshots/slice-missions-v1.webp" alt="" width="480" height="1600">
@@ -535,7 +544,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <p><span class="tick" aria-hidden="true">✓</span><span><b>Live market prices</b> — real prices cards sell for, not guesses.</span></p>
           <p><span class="tick" aria-hidden="true">✓</span><span><b>Updated every week</b> — the card list and rarity odds stay current.</span></p>
         </div>
-        <p><span class="pill" style="margin-top:26px"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p>
         <p class="launch-note">Launching on Google Play. <a href="#contact">Follow along</a> for the release date.</p>
       </div>
       <div class="sv-wipe-wrap">
@@ -585,7 +593,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><img class="fi" src="icons/feat-missions-favor.webp" alt="Gift box — trade hearts for favours" width="64" height="64" loading="lazy"><div><b>Trade hearts for favours</b><span>Bank hearts from missions, then cash them in for favours your partner approves.</span></div></li>
           <li><img class="fi fi-card" src="icons/feat-missions-cards-v2.webp" alt="Missions for Two collector card back — palms at sunset" width="64" height="64" loading="lazy"><div><b>Cards, chat &amp; a scorecard</b><span>30 collector cards to earn, partner chat with voice memos, and a head-to-head scorecard for bragging rights.</span></div></li>
         </ul>
-        <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play</span></p>
         <p class="launch-note">In closed beta now. Launching on Google Play — 7 days free with everything unlocked, then a $4.99 one-time unlock that covers both of you. <a href="#contact">Follow along</a> for the release date.</p>
       </div>
       <div class="phones" aria-label="Missions for Two app videos">
@@ -609,7 +616,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><span class="e" aria-hidden="true">◆</span><span><b>A Warden you name and drive</b> — your hero fights alongside your guardians.</span></li>
           <li><span class="e" aria-hidden="true">◆</span><span><b>Every victory earns a card</b> — wins become packs, duplicates become levels.</span></li>
         </ul>
-        <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>Coming soon</span></p>
       </div>
       <div class="phones stack" aria-label="Hollowreign gameplay videos">
         <figure class="phone land" data-tilt>
@@ -633,7 +639,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><span class="e" aria-hidden="true">◆</span><span><b>Pets that fight beside you</b> — dogs, birds, even a dire wolf.</span></li>
           <li><span class="e" aria-hidden="true">◆</span><span><b>Escape by helicopter</b> — make it aboard or lose everything.</span></li>
         </ul>
-        <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>Play now on Roblox</span></p>
         <p class="launch-note">Play now at <a href="https://www.roblox.com/games/119609872282173/OUTBREAK" target="_blank" rel="noopener">Play OUTBREAK on Roblox</a>.</p>
       </div>
       <figure class="keyart" data-tilt>
@@ -653,7 +658,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><span class="e" aria-hidden="true">◆</span><span><b>Every quest earns a collector card</b> — complete a quest, collect its card.</span></li>
         </ul>
         <p style="margin-top:26px"><b>Wake up to your music</b><br><span style="color:var(--mut)">Pick songs from your own library and DawnQuest wakes you with them — playlist, shuffle, and a fallback alarm sound so it is never silent.</span></p>
-        <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>In testing</span></p>
         <p class="launch-note">In testing. Launching on Google Play. <a href="#contact">Follow along</a> for the release date.</p>
       </div>
       <div class="phones" aria-label="DawnQuest app screenshots">
@@ -679,7 +683,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><span class="e" aria-hidden="true">◆</span><span><b>Guests join free</b> — the host's link opens in any phone browser. No install, no account.</span></li>
           <li><span class="e" aria-hidden="true">◆</span><span><b>Earn ScanVault cards</b> — play well and take home real collector cards for your ScanVault binder.</span></li>
         </ul>
-        <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>Play now — free on the web</span></p>
         <p class="launch-note">Play now at <a href="https://point-fingers.pages.dev" target="_blank" rel="noopener">point-fingers.pages.dev</a>. The Android app is coming to Google Play. Kids is free to host; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the other seven editions. No subscription, ever.</p>
       </div>
       <div class="phones" aria-label="Point Fingers game screenshots">
@@ -703,7 +706,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><span class="e" aria-hidden="true">◆</span><span><b>Verified facts, real footage first</b> — real archive footage where it exists, animation where nothing was filmed.</span></li>
           <li><span class="e" aria-hidden="true">◆</span><span><b>Ends with a question</b> — every story ends with a question people still argue about today.</span></li>
         </ul>
-        <p style="margin-top:26px"><span class="pill"><span class="pulse" aria-hidden="true"></span>Watch now — free on YouTube</span></p>
         <p class="launch-note">Watch now at <a href="https://www.youtube.com/@thisdaydaily" target="_blank" rel="noopener">youtube.com/@thisdaydaily</a>. Also on TikTok <a href="https://www.tiktok.com/@truenorthinteractive" target="_blank" rel="noopener">@truenorthinteractive</a> and Instagram <a href="https://www.instagram.com/truenorth.interactive/" target="_blank" rel="noopener">@truenorth.interactive</a>.</p>
       </div>
       <div class="phones" aria-label="On This Day episode footage">
@@ -920,20 +922,6 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
         if (!raf) raf = requestAnimationFrame(tick);
       });
     });
-  }
-  /* hero glow drifts with scroll — transform only, one layer */
-  var glow = document.querySelector('.hero-glow');
-  if (glow && !reduce) {
-    var glowRaf = null;
-    function glowTick(){
-      var y = window.scrollY || 0;
-      glow.style.transform = 'translate3d(0,' + (y * 0.25).toFixed(1) + 'px,0)';
-      glow.style.opacity = String(Math.max(0, 1 - y / 900));
-      glowRaf = null;
-    }
-    window.addEventListener('scroll', function(){
-      if (!glowRaf) glowRaf = requestAnimationFrame(glowTick);
-    }, { passive: true });
   }
   /* reveal on scroll — single observer, opacity/translate only, 60ms stagger */
   var els = document.querySelectorAll('.rv');
