@@ -418,6 +418,57 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 .sv-price{background:var(--gold)}
 .sv-wipe-grip{background:var(--gold)}
 .sv-wipe-handle{background:var(--gold)}
+/* Dec 20 preview v2 (Dan: watch again, do it better) — reel-grade details,
+   phone-first: no cursor tricks, no scroll hijack, transform/opacity only. */
+/* 1) Landing depth: slices travel further at alternating depths, hero copy and
+   fan drift slower than scroll and hand off with a fade (parallax + section flow). */
+.hero-worlds img{transform:translate3d(0,var(--slice-y,0px),0) scale(1.06,1.26);will-change:transform}
+.hero-worlds img:nth-child(7){animation:otdKenBurns 18s ease-in-out infinite alternate}
+@keyframes otdKenBurns{from{transform:translate3d(0,calc(-1.5% + var(--slice-y,0px)),0) scale(1.18)}to{transform:translate3d(0,calc(1.5% + var(--slice-y,0px)),0) scale(1.18)}}
+.hero-landing{transform:translate3d(0,var(--hero-copy-y,0px),0);opacity:var(--hero-copy-o,1);will-change:transform,opacity}
+.hero-fan{transform:translate3d(0,var(--hero-fan-y,0px),0)}
+/* 2) App heroes: art settles from a slow push-in as the section arrives
+   (scale 1.16->base + drift), copy lines arrive staggered kicker/title/pitch/pill,
+   edges melt into page bg with a longer, softer ramp. */
+.app-hero{border-top-color:transparent;border-bottom-color:transparent}
+.app-hero::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(11,14,26,.55) 7%,rgba(11,14,26,0) 24%,rgba(11,14,26,0) 72%,rgba(11,14,26,.6) 90%,var(--bg) 100%)}
+.ah-in{position:relative;z-index:1}
+.ah-bg{transform:translate3d(0,var(--ah-y,0px),0) scale(calc(var(--ah-scale,1.07) + (1 - var(--sec-in,1)) * .09));will-change:transform}
+.ah-mft{--ah-scale:1.3}
+.ah-copy>*{opacity:0;transform:translate3d(0,44px,0)}
+.ah-copy>.kicker{opacity:calc(var(--sec-in,1)*1.6);transform:translate3d(0,calc((1 - var(--sec-in,1))*30px),0)}
+.ah-copy>.ah-title{opacity:calc((var(--sec-in,1) - .12)*1.7);transform:translate3d(0,calc((1 - var(--sec-in,1))*52px),0)}
+.ah-copy>.ah-pitch{opacity:calc((var(--sec-in,1) - .26)*1.8);transform:translate3d(0,calc((1 - var(--sec-in,1))*64px),0)}
+.ah-copy>p:last-child{opacity:calc((var(--sec-in,1) - .4)*2);transform:translate3d(0,calc((1 - var(--sec-in,1))*72px),0)}
+.hero{border-bottom:0}
+.tiles-band{position:relative}
+.tiles-band::before{content:'';position:absolute;left:0;right:0;top:0;height:160px;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg),rgba(11,14,26,0))}
+/* 3) Media showcase entrances: clip reveal + rise + settle, expo easing,
+   alternating tilt that straightens (JS adds class; no-JS sees everything). */
+.media-in{opacity:0;clip-path:inset(12% 4% 12% 4% round 40px);
+  transform:translate3d(0,64px,0) scale(.94) rotate(var(--media-rot,0deg));
+  transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1),clip-path .95s cubic-bezier(.16,1,.3,1)}
+.media-in.media-on{opacity:1;clip-path:inset(0 0 0 0 round 40px);transform:none}
+.media-in.media-done{transition:none;clip-path:none}
+/* 4) Micro-interactions, touch-first: press squash on every tappable surface,
+   hover lift only where a real pointer exists. */
+.btn,.pill,.htile,.sic,.nav-links a{-webkit-tap-highlight-color:transparent}
+.btn:active,.pill:active{transform:scale(.965)}
+.htile:active{transform:scale(.985)}
+.sic:active{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px)}
+  .htile:hover{transform:translateY(-4px)}
+  .sic:hover{transform:translateY(-3px)}
+}
+.btn,.pill{transition:transform .16s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s ease}
+@media (prefers-reduced-motion:reduce){
+  .hero-worlds img,.ah-bg,.ah-copy>*,.hero-landing,.hero-fan{transform:none !important;opacity:1 !important;animation:none !important}
+  .media-in{opacity:1;transform:none;clip-path:none;transition:none}
+  .btn:active,.pill:active,.htile:active,.sic:active{transform:none}
+}
 </style>
 </head>
 <body>
@@ -940,6 +991,72 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     els.forEach(function(el){ io.observe(el); });
+  }
+  /* Dec 20 preview: hero parallax + section transitions + media entrances.
+     One rAF-throttled scroll pass; transform/opacity only; off for reduced motion. */
+  if (!reduce) {
+    var heroEl = document.querySelector('.hero');
+    var slices = heroEl ? heroEl.querySelectorAll('.hero-worlds img') : [];
+    var sliceSpeeds = [-72, 48, -58, 64, -44, 54, -36]; /* px of travel, alternating depth */
+    var appHeroes = document.querySelectorAll('.app-hero');
+    var ticking = false;
+    function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function flowPass(){
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      if (heroEl && slices.length) {
+        var hr = heroEl.getBoundingClientRect();
+        if (hr.bottom > 0 && hr.top < vh) {
+          var hp = clamp01(-hr.top / Math.max(1, hr.height));
+          var ease = hp * hp * (3 - 2 * hp); /* smoothstep: gentle in/out */
+          for (var s = 0; s < slices.length; s++) {
+            var travel = sliceSpeeds[s % sliceSpeeds.length];
+            slices[s].style.setProperty('--slice-y', ((ease - 0.5) * travel).toFixed(1) + 'px');
+          }
+          heroEl.style.setProperty('--hero-copy-y', (ease * 90).toFixed(1) + 'px');
+          heroEl.style.setProperty('--hero-copy-o', (1 - ease * 0.3).toFixed(3));
+          heroEl.style.setProperty('--hero-fan-y', (ease * 46).toFixed(1) + 'px');
+        }
+      }
+      for (var a = 0; a < appHeroes.length; a++) {
+        var el = appHeroes[a], r = el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) continue;
+        /* background drifts slower than the scroll (parallax), clamped */
+        var off = (r.top + r.height / 2 - vh / 2) * -0.07;
+        if (off > 56) off = 56; else if (off < -56) off = -56;
+        el.style.setProperty('--ah-y', off.toFixed(1) + 'px');
+        /* copy rises/fades in as the hero takes over the screen */
+        var sp = clamp01((vh - r.top) / (vh * 0.92)); el.style.setProperty('--sec-in', (sp*sp*(3-2*sp)).toFixed(3));
+      }
+    }
+    function queueFlow(){ if (!ticking) { ticking = true; requestAnimationFrame(flowPass); } }
+    window.addEventListener('scroll', queueFlow, { passive: true });
+    window.addEventListener('resize', queueFlow);
+    flowPass();
+    /* media entrances — rise in once, staggered within their row */
+    if ('IntersectionObserver' in window) {
+      var media = document.querySelectorAll('.phones .phone, .keyart, .sv-wipe-wrap');
+      media.forEach(function(el){
+        var sibs = el.parentNode ? el.parentNode.querySelectorAll(':scope > .phone, :scope > .keyart') : [];
+        var idx = Array.prototype.indexOf.call(sibs, el);
+        el.classList.add('media-in');
+        if (idx > 0) el.style.transitionDelay = (idx * 130) + 'ms';
+        el.style.setProperty('--media-rot', (idx % 2 ? 1.6 : -1.6) + 'deg');
+      });
+      var mio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          mio.unobserve(en.target);
+          en.target.classList.add('media-on');
+          /* hand transform back cleanly so pointer tilt never fights the transition */
+          setTimeout(function(){
+            en.target.classList.add('media-done');
+            en.target.style.transitionDelay = '';
+          }, 1050);
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px 8% 0px' });
+      media.forEach(function(el){ mio.observe(el); });
+    }
   }
   /* scroll cue on the scrollable phone frame — hides once the user scrolls it */
   document.querySelectorAll('.phone-screen').forEach(function(sc){
