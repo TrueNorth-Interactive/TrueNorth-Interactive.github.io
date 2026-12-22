@@ -21,7 +21,7 @@ product.
   line: rgba(255,255,255,.09)
 - accent gold: #f2b73c (ScanVault Pro gold — CTAs only)
 - accent cyan: #53dbff (Pro diamond — links, live signals only)
-- accent ember: #ff7a3c (Hollowreign / OUTBREAK); accent magenta: Point Fingers
+- accent ember: #ff7a3c (Hollowreign / OUTBREAK); accent magenta: Party Foul
 - Fonts: display "Sora" (700/800, tight -0.03em), body "Inter" (400/500/600).
   Google Fonts with display=swap. Never Inter as display.
 - 8px base unit; radius 16–22px cards; one shadow: 0 18px 50px rgba(0,0,0,.45)
@@ -31,21 +31,20 @@ product.
 1. **Nav** (sticky, blur): wordmark "True North Interactive" (Sora 700) +
    diamond glyph; links: Apps, Studio, Contact. Mobile: links collapse to
    anchors row (no hamburger needed for 3 links).
-2. **Hero**: kicker "Independent app studio — Ajax, Ontario" (mono caps,
+2. **Hero**: kicker "Independent app studio — Ontario, Canada" (mono caps,
    cyan). H1 (clamp(3rem,9vw,7.5rem), balance): "Apps worth collecting."
    Sub (16–18px, pretty, max 60ch): names all six products in one sentence —
-   ScanVault, Hollowreign, MorningMission, OUTBREAK, Point Fingers, On This
+   ScanVault, Hollowreign, MorningMission, OUTBREAK, Party Foul, On This
    Day. Primary CTA "Explore the apps" (scrolls to #apps).
    Secondary "Follow the journey" (scrolls to #contact socials).
    Hero tiles (replaces the Oct 12 holographic card — see §7): six tiles,
    one per product, each with kicker, name, one-line pitch and status:
    ScanVault "Now in beta" · Hollowreign "In development" · OUTBREAK
-   "Live on Roblox" · MorningMission "In testing" · Point Fingers "Play now
-   on the web" · On This Day "Watch on YouTube". No stock photos.
+   "Live on Roblox" · MorningMission "In testing" · Party Foul "Point Fingers playable now" · On This Day "Watch on YouTube". No stock photos.
    A `.hero-glow` layer drifts with scroll (see §6).
 3. **Trust strip** (directly under hero, 3 honest signals): "Six products,
    one studio" · "One-time pricing — no subscriptions" · "Independent —
-   Ajax, Ontario". Real facts from the shipped products.
+   Ontario, Canada". Real facts from the shipped products.
 4. **#apps — intro**: kicker "The lineup"; H2 "Six apps. One studio."
    Sub: "One in beta, one in testing, two playable now, one in development,
    one new every day — each built around collecting something: cards,
@@ -186,28 +185,22 @@ product.
    was the pre-fix look). The app icon
    (screenshots/morningmission-icon.webp) stays as the small section logo
    only.
-9. **#apps — Point Fingers** (id pointfingers): kicker "PLAY NOW ON THE
-   WEB"; H2 "Point Fingers". Copy: "The who's-most-likely-to party game.
-   A question drops, everyone points at who fits best — the most-pointed-at
-   player takes the roast, and the night ends with an Awards Show. Pass the
-   phone, no install needed." 8 editions: Kids, Family, Sports, Teens,
-   Friends, Work, Adults, Spicy — host picks one sealed edition per room.
-   4 points: Know Me, Twists and Stakes · Awards Show to close the night ·
-   guests join free (any phone browser, no install, no account) · earnable
-   ScanVault cards.
-   Status pill: "Play now — free on the web". Play link (real, live):
-   https://point-fingers.pages.dev. Pricing line: Kids is free to host; a
-   one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the
-   other seven editions. No subscription, ever. Visual: 2 REAL game
-   screenshots in phone frames (screenshots/pf-game.webp — a live Kids
-   round, Round 1 of 12; screenshots/pf-create.webp — the Create Game
-   screen with all eight editions). Captured from the local v31 build
-   (same build as live; the live site was verified booting, the shots were
-   taken locally because the VM egress proxy stalls the live site). The app
-   icon (screenshots/pointfingers-icon.png) stays as the small section logo
-   only. NOT captured: the Awards Show — driving a full 12-round game
-   headless stalls on the vote-tally screen (room sync to the worker hangs
-   through the proxy); needs a real phone.
+9. **#apps — Party Foul** (id partyfoul; legacy #pointfingers anchor kept):
+   kicker "PARTY-GAME SHELF"; H2 "Party Foul"; pitch "POINT. LIE. DARE."
+   (Dec 22, 2026 rename: Point Fingers became a seven-game party shelf —
+   Point Fingers, Truth or Dare, Liar!, Would You Rather, Never Have I
+   Ever, Two Truths and a Lie, Who Said It? — all seven listed on the
+   site). Honesty line: Point Fingers is playable now on the web
+   (https://point-fingers.pages.dev); the full Party Foul shelf is in
+   the works and not downloadable yet — never claim otherwise until it
+   ships. Pricing: Kids/Family hosting free; one-time Host Pass ($4.99
+   at launch, $9.99 after) unlocks hosting the rest. No subscription.
+   Visuals: Dan-supplied comic pop-art shelf hero
+   (screenshots/hero-partyfoul.webp, white-glove Point Fingers box),
+   holographic whistle logo (screenshots/partyfoul-logo.webp), hero
+   slice/fan (slice-partyfoul-v1-sm.webp / fan-partyfoul-sm.webp), OG
+   slices v3; Point Fingers phone screenshots (pf-game/pf-create) stay
+   as that game's shots inside the section.
 10. **#apps — On This Day** (id onthisday): kicker "NEW EVERY DAY"; H2
     "On This Day". Copy: "History happened today. Every day, something
     incredible happened on this date — and we tell its story in under 60
@@ -237,7 +230,7 @@ product.
     linked list — ScanVault (collect and value your cards) · Hollowreign
     (collect guardians and hold the breach) · MorningMission (earn a card by
     finishing a morning mission) · OUTBREAK (survive the city, extract, or
-    join the infected) · Point Fingers (point at who fits, take the roast)
+    join the infected) · Party Foul (seven party games on one shelf)
     · On This Day (a new history story every day). Closing creed: "The same
     creed runs through all six: try it free first, one-time pricing instead
     of subscriptions, no dark patterns. Every feature ships only if we'd
@@ -262,7 +255,7 @@ product.
   "Learn More", "Click Here", "Submit".
 - "True North Interactive", never bare "True North".
 - Statuses must match reality: OUTBREAK "Live on Roblox" (published Nov 22),
-  Point Fingers "Play now on the web", MorningMission "In testing" with
+  Party Foul "Point Fingers playable now; shelf in the works", MorningMission "In testing" with
   **40 missions**, ScanVault "Now in beta" / "Coming soon to Google Play",
   Hollowreign "In development", On This Day "New every day". When a status
   changes, update the hero tile, the app block, the meta description and
@@ -359,7 +352,7 @@ right edge. Causes, all fixed and all must stay fixed:
   independent app studio building ScanVault, the trading-card scanner
   collectors deserve, Hollowreign, a dark-fantasy card saga, MorningMission,
   an alarm that only turns off when you finish a mission, OUTBREAK, a zombie
-  survival game live now on Roblox, and Point Fingers, a who's-most-likely-to
+  survival game live now on Roblox, and Party Foul, a seven-game party shelf
   party game you can play right now on the web — plus On This Day, a new
   animated history story every day."
 - OG + Twitter card tags (title "True North Interactive — Apps Worth

@@ -1,6 +1,6 @@
 # True North Interactive
 
-> Independent app studio in Ontario, Canada, building seven apps: ScanVault, Missions for Two, Hollowreign, DawnQuest, OUTBREAK, Point Fingers, and On This Day.
+> Independent app studio in Ontario, Canada, building seven apps: ScanVault, Missions for Two, Hollowreign, DawnQuest, OUTBREAK, Party Foul, and On This Day.
 
 True North Interactive is an independent app studio based in Ontario, Canada. It builds apps around collecting: cards, guardians, quests, survival, bragging rights, and stories. The studio creed: try it free first, one-time pricing instead of subscriptions, no tricks to make you pay.
 
@@ -11,7 +11,7 @@ True North Interactive is an independent app studio based in Ontario, Canada. It
 - [Hollowreign](https://truenorth-interactive.ca/#hollowreign): A dark-fantasy tower-defense saga. Collect guardian cards as towers, name your Warden, hold the breach; every victory earns a card. In development.
 - [DawnQuest](https://truenorth-interactive.ca/#dawnquest): An alarm that only turns off when you finish a quest. Move, brain, camera, voice, and tap quests, each under 60 seconds; 40 quests in total. In testing. Wake up to your own music library.
 - [OUTBREAK](https://truenorth-interactive.ca/#outbreak): Zombie survival on Roblox. Cross a city full of zombies, scavenge weapons, and reach the helicopter to escape. Die and you come back as one of the infected, hunting your friends. Live now on Roblox: [Play OUTBREAK](https://www.roblox.com/games/119609872282173/OUTBREAK).
-- [Point Fingers](https://truenorth-interactive.ca/#pointfingers): The who's-most-likely-to party game. A question drops, everyone points at who fits best. Pass the phone, no install needed. Eight editions: Kids, Family, Sports, Teens, Friends, Work, Adults, Spicy. Play now on the web: [Play Point Fingers](https://point-fingers.pages.dev). Kids is free to host; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the other seven editions.
+- [Party Foul](https://truenorth-interactive.ca/#partyfoul): The party-game shelf — POINT. LIE. DARE. Seven games in one app: Point Fingers (who's-most-likely-to, eight editions Kids to Spicy), Truth or Dare (Family/Friends/Spicy), Liar! (secret word, one liar, Family and Adult), Would You Rather, Never Have I Ever, Two Truths and a Lie, and Who Said It?. Point Fingers is playable now on the web: [Play Point Fingers](https://point-fingers.pages.dev); the full Party Foul shelf is in the works and not downloadable yet. Kids/Family hosting is free; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the rest.
 - [On This Day](https://truenorth-interactive.ca/#onthisday): A new history story every day, told in under 60 seconds, with verified facts and real archive footage where it exists. Watch on YouTube: [On This Day](https://www.youtube.com/@thisdaydaily). Also on TikTok and Instagram.
 
 ## Studio
