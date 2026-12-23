@@ -498,6 +498,12 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
 .pf-shelf b{display:block;font-family:var(--font-d);font-size:17px;letter-spacing:-.01em;margin-bottom:3px}
 .pf-shelf span{color:var(--mut);font-size:14px;line-height:1.45}
 @media(max-width:560px){.pf-shelf{grid-template-columns:1fr}.pf-shelf li:nth-child(7){grid-column:auto}}
+/* Party Foul join link: HERE is the tap target, never the old domain name. */
+.launch-note a.pf-here{display:inline-block;padding:4px 8px;margin:0 2px;vertical-align:-.12em;font-family:var(--font-d);font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:.01em;line-height:1;text-decoration:none;color:#ff2e88;background:linear-gradient(92deg,#ff2e88 10%,#ff7a1a 55%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;border-bottom:4px solid var(--gold);border-radius:8px;animation:pfHere 1.6s ease-in-out infinite}
+@keyframes pfHere{0%,100%{transform:scale(1) rotate(-2deg);filter:drop-shadow(0 0 6px rgba(255,46,136,.55))}50%{transform:scale(1.13) rotate(2deg);filter:drop-shadow(0 0 16px rgba(242,183,60,.8))}}
+.launch-note a.pf-here:hover{animation-play-state:paused;transform:scale(1.13) rotate(0)}
+.launch-note a.pf-here:active{animation:none;transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.launch-note a.pf-here{animation:none}}
 </style>
 </head>
 <body>
@@ -772,7 +778,7 @@ footer{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 40px;pos
           <li><span class="e" aria-hidden="true">◆</span><span><b>Guests join free</b> — enter the room PIN in any phone browser. No install, no account. Pass-and-play on one phone works too.</span></li>
           <li><span class="e" aria-hidden="true">◆</span><span><b>Earn collector cards</b> — 68 full-art Party Foul cards to win across the seven games, redeemed with a code in ScanVault: TCG Card Scanner.</span></li>
         </ul>
-        <p class="launch-note">Guests join free at <a href="https://point-fingers.pages.dev" target="_blank" rel="noopener">point-fingers.pages.dev</a> — hosting runs from the Android app. Kids and Family tiers are free to host in every game; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the rest. No subscription, ever. Card codes redeem in ScanVault: TCG Card Scanner once its next update lands.</p>
+        <p class="launch-note">Join a free game <a class="pf-here" href="https://point-fingers.pages.dev" target="_blank" rel="noopener" aria-label="Join a free Party Foul game">HERE</a> — hosting runs from the Android app. Kids and Family tiers are free to host in every game; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the rest. No subscription, ever. Card codes redeem in ScanVault: TCG Card Scanner once its next update lands.</p>
       </div>
       <div class="phones" aria-label="Point Fingers, from the Party Foul shelf, game screenshots">
         <figure class="phone" data-tilt>
