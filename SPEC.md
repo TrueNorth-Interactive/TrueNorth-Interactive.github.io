@@ -40,7 +40,7 @@ product.
    Hero tiles (replaces the Oct 12 holographic card — see §7): six tiles,
    one per product, each with kicker, name, one-line pitch and status:
    ScanVault "Now in beta" · Hollowreign "In development" · OUTBREAK
-   "Live on Roblox" · MorningMission "In testing" · Party Foul "Point Fingers playable now" · On This Day "Watch on YouTube". No stock photos.
+   "Live on Roblox" · MorningMission "In testing" · Party Foul "All seven games playable now" · On This Day "Watch on YouTube". No stock photos.
    A `.hero-glow` layer drifts with scroll (see §6).
 3. **Trust strip** (directly under hero, 3 honest signals): "Six products,
    one studio" · "One-time pricing — no subscriptions" · "Independent —
@@ -190,10 +190,12 @@ product.
    (Dec 22, 2026 rename: Point Fingers became a seven-game party shelf —
    Point Fingers, Truth or Dare, Liar!, Would You Rather, Never Have I
    Ever, Two Truths and a Lie, Who Said It? — all seven listed on the
-   site). Honesty line: Point Fingers is playable now on the web
-   (https://point-fingers.pages.dev); the full Party Foul shelf is in
-   the works and not downloadable yet — never claim otherwise until it
-   ships. Pricing: Kids/Family hosting free; one-time Host Pass ($4.99
+   site). Shipped truth (v45, Dec 22, 2026): all seven games playable;
+   host starts a PIN room in the Android app, guests join free from any
+   browser (https://point-fingers.pages.dev), pass-and-play on one
+   phone. 68 full-art cards earned in-game, PF- codes redeem in
+   ScanVault: TCG Card Scanner after its next build. NO Google Play
+   listing yet — never claim one. Pricing: Kids/Family hosting free; one-time Host Pass ($4.99
    at launch, $9.99 after) unlocks hosting the rest. No subscription.
    Visuals: Dan-supplied comic pop-art shelf hero
    (screenshots/hero-partyfoul.webp, white-glove Point Fingers box),
@@ -255,7 +257,7 @@ product.
   "Learn More", "Click Here", "Submit".
 - "True North Interactive", never bare "True North".
 - Statuses must match reality: OUTBREAK "Live on Roblox" (published Nov 22),
-  Party Foul "Point Fingers playable now; shelf in the works", MorningMission "In testing" with
+  Party Foul "All seven games playable now" (v45 shipped Dec 22, 2026; no Play listing yet), MorningMission "In testing" with
   **40 missions**, ScanVault "Now in beta" / "Coming soon to Google Play",
   Hollowreign "In development", On This Day "New every day". When a status
   changes, update the hero tile, the app block, the meta description and
