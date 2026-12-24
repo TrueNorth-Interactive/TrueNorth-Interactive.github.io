@@ -14,6 +14,10 @@ True North Interactive is an independent app studio based in Ontario, Canada. It
 - [Party Foul](https://truenorth-interactive.ca/party-foul/): The party-game shelf — POINT. LIE. DARE. Seven games in one app: Point Fingers (who's-most-likely-to, eight editions Kids to Spicy), Truth or Dare (Family/Friends/Spicy), Liar! (secret word, one liar, Family and Adult), Would You Rather, Never Have I Ever, Two Truths and a Lie, and Who Said It?. All seven games are playable now (v47, shipped Dec 23, 2026): the host starts a PIN room in the Android app, guests join free from any browser at [Join a free game here](https://point-fingers.pages.dev), and pass-and-play works on one phone. Winning earns full-art collector cards (68 in the set) redeemed with PF- codes in ScanVault: TCG Card Scanner. No Google Play listing yet. Kids/Family hosting is free; a one-time Host Pass ($4.99 at launch, $9.99 after) unlocks hosting the rest.
 - [On This Day](https://truenorth-interactive.ca/on-this-day/): A new history story every day, told in under 60 seconds, with verified facts and real archive footage where it exists. Watch on YouTube: [On This Day](https://www.youtube.com/@thisdaydaily). Also on TikTok and Instagram.
 
+## Guides
+
+- [Best TCG Card Scanner Apps: What Reddit Collectors Recommend](https://truenorth-interactive.ca/best-tcg-card-scanner-apps-reddit/): An honest roundup of what Reddit collectors recommend for scanning and pricing trading cards — TCGplayer, Collectr, Rare Candy, ManaBox, PriceCharting, Dragon Shield, and ScanVault: TCG Card Scanner (disclosed as ours, listed last with its weaknesses). Not affiliated with Reddit.
+
 ## Studio
 
 - [About the studio](https://truenorth-interactive.ca/#studio)
