@@ -239,7 +239,7 @@ product.
     want it ourselves."
 12. **#contact**: H2 "Follow the journey." Sub: "New studio, new channels.
     YouTube, Instagram and TikTok are live — more on the way." Social row
-    (3, real URLs): YouTube https://www.youtube.com/@truenorthinteractive ·
+    (3, real URLs): YouTube (On This Day) https://www.youtube.com/@thisdaydaily ·
     Instagram https://www.instagram.com/truenorth.interactive/ · TikTok
     https://www.tiktok.com/@truenorthinteractive. X and Facebook are
     commented out in the source until their URLs go live — never render a
