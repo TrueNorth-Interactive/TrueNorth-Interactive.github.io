@@ -21,7 +21,7 @@ product.
   line: rgba(255,255,255,.09)
 - accent gold: #f2b73c (ScanVault Pro gold — CTAs only)
 - accent cyan: #53dbff (Pro diamond — links, live signals only)
-- accent ember: #ff7a3c (Hollowreign / OUTBREAK); accent magenta: Party Foul
+- accent ember: #ff7a3c (Hollowreign / OUTBREAK); accent magenta: The Party Shelf
 - Fonts: display "Sora" (700/800, tight -0.03em), body "Inter" (400/500/600).
   Google Fonts with display=swap. Never Inter as display.
 - 8px base unit; radius 16–22px cards; one shadow: 0 18px 50px rgba(0,0,0,.45)
@@ -34,13 +34,13 @@ product.
 2. **Hero**: kicker "Independent app studio — Ontario, Canada" (mono caps,
    cyan). H1 (clamp(3rem,9vw,7.5rem), balance): "Apps worth collecting."
    Sub (16–18px, pretty, max 60ch): names all six products in one sentence —
-   ScanVault, Hollowreign, MorningMission, OUTBREAK, Party Foul, On This
+   ScanVault, Hollowreign, MorningMission, OUTBREAK, The Party Shelf, On This
    Day. Primary CTA "Explore the apps" (scrolls to #apps).
    Secondary "Follow the journey" (scrolls to #contact socials).
    Hero tiles (replaces the Oct 12 holographic card — see §7): six tiles,
    one per product, each with kicker, name, one-line pitch and status:
    ScanVault "Now in beta" · Hollowreign "In development" · OUTBREAK
-   "Live on Roblox" · MorningMission "In testing" · Party Foul "All seven games playable now" · On This Day "Watch on YouTube". No stock photos.
+   "Live on Roblox" · MorningMission "In testing" · The Party Shelf "All seven games playable now" · On This Day "Watch on YouTube". No stock photos.
    A `.hero-glow` layer drifts with scroll (see §6).
 3. **Trust strip** (directly under hero, 3 honest signals): "Six products,
    one studio" · "One-time pricing — no subscriptions" · "Independent —
@@ -185,9 +185,13 @@ product.
    was the pre-fix look). The app icon
    (screenshots/morningmission-icon.webp) stays as the small section logo
    only.
-9. **#apps — Party Foul** (id partyfoul; legacy #pointfingers anchor kept):
-   kicker "PARTY-GAME SHELF"; H2 "Party Foul"; pitch "POINT. LIE. DARE."
-   (Dec 22, 2026 rename: Point Fingers became a seven-game party shelf —
+9. **#apps — The Party Shelf** (id partyfoul; #partyshelf and #party-shelf
+   anchors added, legacy #partyfoul/#pointfingers kept; /party-foul/ URL kept
+   for existing links): kicker "(Party games with a twist)"; H2 "The Party
+   Shelf"; pitch "(Party games with a twist)" — subtitle replaces the old
+   tagline. Dec 29, 2026 rename (Dan picked mock1): gradient 3D wordmark on
+   magenta starburst, gold subtitle pill, seven boxes, NO WHISTLE anywhere.
+   (Dec 22, 2026: Point Fingers became a seven-game party shelf —
    Point Fingers, Truth or Dare, Liar!, Would You Rather, Never Have I
    Ever, Two Truths and a Lie, Who Said It? — all seven listed on the
    site). Shipped truth (v45, Dec 22, 2026): all seven games playable;
@@ -197,11 +201,12 @@ product.
    ScanVault: TCG Card Scanner after its next build. NO Google Play
    listing yet — never claim one. Pricing: Kids/Family hosting free; one-time Host Pass ($4.99
    at launch, $9.99 after) unlocks hosting the rest. No subscription.
-   Visuals: Dan-supplied comic pop-art shelf hero
-   (screenshots/hero-partyfoul.webp, white-glove Point Fingers box),
-   holographic whistle logo (screenshots/partyfoul-logo.webp), hero
-   slice/fan (slice-partyfoul-v1-sm.webp / fan-partyfoul-sm.webp), OG
-   slices v3; Point Fingers phone screenshots (pf-game/pf-create) stay
+   Visuals: comic pop-art shelf hero in mock1 language
+   (screenshots/hero-party-shelf.webp, white-glove Point Fingers box),
+   exploding-box app icon tile (screenshots/party-shelf-logo.webp, icon 6), hero
+   slice/fan (slice-party-shelf-v1-sm.webp / fan-party-shelf-sm.webp), OG
+   slices v4, phone screen poster/video (party-shelf-screen-poster.webp /
+   party-shelf-screen.mp4); Point Fingers phone screenshots (pf-game/pf-create) stay
    as that game's shots inside the section.
 10. **#apps — On This Day** (id onthisday): kicker "NEW EVERY DAY"; H2
     "On This Day". Copy: "History happened today. Every day, something
@@ -232,7 +237,7 @@ product.
     linked list — ScanVault (collect and value your cards) · Hollowreign
     (collect guardians and hold the breach) · MorningMission (earn a card by
     finishing a morning mission) · OUTBREAK (survive the city, extract, or
-    join the infected) · Party Foul (seven party games on one shelf)
+    join the infected) · The Party Shelf (seven party games on one shelf)
     · On This Day (a new history story every day). Closing creed: "The same
     creed runs through all six: try it free first, one-time pricing instead
     of subscriptions, no dark patterns. Every feature ships only if we'd
@@ -257,7 +262,7 @@ product.
   "Learn More", "Click Here", "Submit".
 - "True North Interactive", never bare "True North".
 - Statuses must match reality: OUTBREAK "Live on Roblox" (published Nov 22),
-  Party Foul "All seven games playable now" (v45 shipped Dec 22, 2026; no Play listing yet), MorningMission "In testing" with
+  The Party Shelf "All seven games playable now" (v45 shipped Dec 22, 2026; no Play listing yet), MorningMission "In testing" with
   **40 missions**, ScanVault "Now in beta" / "Coming soon to Google Play",
   Hollowreign "In development", On This Day "New every day". When a status
   changes, update the hero tile, the app block, the meta description and
@@ -354,7 +359,7 @@ right edge. Causes, all fixed and all must stay fixed:
   independent app studio building ScanVault, the trading-card scanner
   collectors deserve, Hollowreign, a dark-fantasy card saga, MorningMission,
   an alarm that only turns off when you finish a mission, OUTBREAK, a zombie
-  survival game live now on Roblox, and Party Foul, a seven-game party shelf
+  survival game live now on Roblox, and The Party Shelf, a seven-game party shelf
   party game you can play right now on the web — plus On This Day, a new
   animated history story every day."
 - OG + Twitter card tags (title "True North Interactive — Apps Worth
