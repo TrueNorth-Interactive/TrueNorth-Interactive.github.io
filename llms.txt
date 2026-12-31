@@ -18,6 +18,8 @@ True North Interactive is an independent app studio based in Ontario, Canada. It
 
 - [Best TCG Card Scanner Apps: What Reddit Collectors Recommend](https://truenorth-interactive.ca/best-tcg-card-scanner-apps-reddit/): An honest roundup of what Reddit collectors recommend for scanning and pricing trading cards — TCGplayer, Collectr, Rare Candy, ManaBox, PriceCharting, Dragon Shield, and ScanVault: TCG Card Scanner (disclosed as ours, listed last with its weaknesses). Not affiliated with Reddit.
 
+- [Collectr Alternative With No Subscription](https://truenorth-interactive.ca/collectr-alternative/): Honest comparison of Collectr (PRO $7.99/mo or $59.99/yr US, checked Dec 31, 2026) and ScanVault: TCG Card Scanner (ours, disclosed; 7 days free then $24.99 once, Android only). Collectr wins on iPhone, 25+ games and maturity; ScanVault: TCG Card Scanner wins on pay-once pricing.
+
 ## Studio
 
 - [About the studio](https://truenorth-interactive.ca/#studio)
