@@ -9,7 +9,7 @@
 .kicker{margin:20px 0 6px;color:#f5b942;font-weight:800;letter-spacing:.22em;font-size:12px}
 h1{font-size:38px;line-height:1.05;margin:0 0 10px}
 .sub{color:#aab4d4;line-height:1.55;margin:0 6px}
-.code{font-family:ui-monospace,monospace;font-size:19px;letter-spacing:.06em;background:#101736;border:1px solid rgba(245,185,66,.55);border-radius:16px;padding:18px 14px;margin:24px 0 6px;word-break:break-all;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.code{font-family:ui-monospace,monospace;font-size:19px;letter-spacing:.06em;background:#101736;border:1px solid rgba(245,185,66,.55);border-radius:16px;padding:18px 14px;margin:24px 0 6px;word-break:break-all;box-shadow:0 10px 34px rgba(0,0,0,.45);user-select:all;-webkit-user-select:all}
 .steps{display:flex;gap:10px;margin:18px 0 4px}
 .step{flex:1;background:rgba(20,26,51,.75);border:1px solid #2a3560;border-radius:14px;padding:12px 8px;color:#c6cfee;font-size:13px;line-height:1.4}
 .step b{display:block;color:#f5b942;font-size:15px;margin-bottom:2px}
@@ -29,5 +29,7 @@ button:active{transform:scale(.985)}
 </div><script>
 const code=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 document.getElementById('code').textContent=code||'No code in this link';
-document.getElementById('copy').onclick=async e=>{if(!code){e.target.textContent='No code in this link to copy';return}try{await navigator.clipboard.writeText(code);e.target.textContent='Copied ✓ Now open ScanVault'}catch(_){e.target.textContent='Long-press the code above to copy'}};
+async function copyCode(){try{await navigator.clipboard.writeText(code);return true}catch(_){}const t=document.createElement('textarea');t.value=code;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,code.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}
+document.getElementById('copy').onclick=async e=>{if(!code){e.target.textContent='No code in this link to copy';return}if(await copyCode()){e.target.textContent='Copied ✓ Now open ScanVault'}else{const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Code selected — tap Copy, then open ScanVault'}};
+document.getElementById('code').onclick=async()=>{if(code&&await copyCode())document.getElementById('copy').textContent='Copied ✓ Now open ScanVault'};
 </script></body></html>
